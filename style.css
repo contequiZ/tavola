@@ -919,7 +919,7 @@ h1 {
   gap: clamp(24px, 4vw, 60px);
   margin-top: clamp(36px, 4vw, 64px);
 }
-#ferramentas .capture, .sky img { display: block; }
+#ferramentas .capture, .papers .capture, .sky img { display: block; }
 #ferramentas .tool-copy { margin-top: 18px; }
 #ferramentas .commands { margin-top: 16px; gap: 7px; }
 .tool-copy h3 { font-size: clamp(1.25rem, 1.65vw, 1.55rem); }
@@ -927,8 +927,23 @@ h1 {
 .sky, .layouts .capture { border-radius: var(--radius); box-shadow: 0 12px 24px -12px #0008; }
 .sky img, .layouts .capture img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .sky { display: block; width: 100%; position: relative; overflow: hidden; border: 1px solid var(--color-ink-500); }
+.highlights { margin-bottom: clamp(20px, 2.4vw, 36px); }
+.deck {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-inline: 2px;
+  scroll-padding-inline: 2px;
+}
+.deck::-webkit-scrollbar { display: none; }
+.highlights .turns { justify-content: center; margin-top: 14px; }
+.highlights .dots button { display: grid; place-items: center; height: 44px; padding: 0; }
 .papers {
-  grid-column: 1 / -1;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
@@ -940,7 +955,8 @@ h1 {
 }
 .papers .capture { border-radius: var(--radius); }
 .papers .capture img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-#ferramentas .papers .tool-copy { margin-top: 0; }
+.papers h2 { font-size: clamp(1.6rem, 2.7vw, 2.5rem); text-wrap: balance; }
+.papers .commands { margin-top: 16px; gap: 7px; }
 .tool-copy .fresh {
   width: max-content;
   margin: 0 0 10px;
@@ -951,6 +967,7 @@ h1 {
   font-size: .82rem;
   font-weight: 700;
 }
+.tool-copy .past { background: none; box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
 .preview { position: relative; }
 video {
   position: absolute;
@@ -1037,7 +1054,7 @@ video[data-playing] { opacity: 1; }
 #feature p { margin: 6px 0 0; font-size: 1.08rem; text-wrap: pretty; }
 .turns { grid-area: 1 / 2 / 3; display: flex; align-items: center; gap: 16px; color: var(--color-ink-200); font-variant-numeric: tabular-nums; }
 .turns .button { width: 48px; height: 48px; }
-.turns [data-turn='-1'] .icon { rotate: 180deg; }
+.turns [data-turn='-1'] .icon, .turns [data-news='-1'] .icon { rotate: 180deg; }
 .round-table {
   grid-area: table;
   position: relative;

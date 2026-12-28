@@ -73,7 +73,7 @@ function autoAdvance(container, delay, advance) {
 
 const cinema = find('.cinema');
 const film = find('.film');
-const dots = find('.dots');
+const dots = find('.cinema .dots');
 const sceneTitle = find('.scene-title');
 const shots = {
   rua: 'Rua da vila',
@@ -1010,14 +1010,38 @@ document.querySelectorAll('[data-layout]').forEach(button => {
   });
 });
 
-const paper = find('.papers .capture');
 document.querySelectorAll('[data-paper]').forEach(button => {
+  const paper = button.closest('.papers').querySelector('.capture');
   button.addEventListener('click', () => {
     selectButton(button);
     paper.dataset.preview = button.textContent;
-    swapImage(paper.querySelector('img'), 'assets/' + button.dataset.paper + '.webp', button.dataset.alt);
+    swapImage(paper.querySelector('img'), button.dataset.paper, button.dataset.alt);
   });
 });
+
+// Cards das últimas versões: o dedo rola, as setas e os pontos levam ao card.
+const deck = find('.deck');
+const deckCards = [...deck.children];
+const deckDots = document.querySelectorAll('.highlights .dots button');
+const deckArrows = document.querySelectorAll('[data-news]');
+let deckIndex = 0;
+function markCard() {
+  const step = deckCards.length > 1 ? deckCards[1].offsetLeft - deckCards[0].offsetLeft : 1;
+  deckIndex = Math.max(0, Math.min(deckCards.length - 1, Math.round(deck.scrollLeft / step)));
+  deckCards.forEach((item, i) => { item.inert = i !== deckIndex; });
+  if (deckDots[deckIndex]) selectButton(deckDots[deckIndex]);
+}
+function goToCard(index) {
+  deck.scrollTo({
+    left: deckCards[index].offsetLeft - deckCards[0].offsetLeft,
+    behavior: reducedMotion.matches ? 'instant' : 'smooth'
+  });
+}
+deckDots.forEach((dot, i) => dot.addEventListener('click', () => goToCard(i)));
+deckArrows.forEach(arrow => arrow.addEventListener('click', () => goToCard((deckIndex + Number(arrow.dataset.news) + deckCards.length) % deckCards.length)));
+deck.addEventListener('scroll', markCard, { passive: true });
+addEventListener('resize', markCard);
+markCard();
 
 // Título, recorte da galeria, captura inteira, texto alternativo e frase.
 const table = find('.round-table');
