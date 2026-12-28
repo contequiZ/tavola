@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Távola — Mesa virtual de RPG presencial</title>
-  <meta name="description" content="A Távola é grátis e está em beta. Conduza aventuras de RPG presencial na TV pelo PC ou celular Android.">
+  <title>Távola | Mesa virtual de RPG presencial</title>
+  <meta name="description" content="Programa grátis para Windows que transforma a TV no mapa do RPG presencial. Só o Mestre instala e conduz tudo pelo PC ou celular Android. Em beta.">
   <link rel="canonical" href="https://contequiz.github.io/tavola/">
   <meta property="og:url" content="https://contequiz.github.io/tavola/">
   <meta property="og:type" content="website">
@@ -21,9 +21,6 @@
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="die" viewBox="0 0 32 32">
-      <path d="M16 1 29 8.5v15L16 31 3 23.5v-15Z M3 8.5 16 6l13 2.5M3 23.5l5-3 8 10.5 8-10.5 5 3M16 1v5L8 20.5h16L16 6M3 8.5l5 12M29 8.5l-5 12"/>
-    </symbol>
     <symbol id="windows" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/>
     </symbol>
@@ -38,9 +35,6 @@
     <symbol id="tv" viewBox="0 0 24 24">
       <rect x="2" y="4" width="20" height="15" rx="1.5"/><path d="m6 19-2 2m14-2 2 2"/>
     </symbol>
-    <symbol id="phone" viewBox="0 0 24 24">
-      <rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>
-    </symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5m0 15V22M2 12h2.5m15 0H22M5 5l1.8 1.8m10.4 10.4L19 19M5 19l1.8-1.8M17.2 6.8 19 5"/></symbol>
     <symbol id="storm" viewBox="0 0 24 24"><path d="M7 15.5a4.5 4.5 0 0 1 .4-9 6 6 0 0 1 11.3 2A3.6 3.6 0 0 1 18 15.5M13 11l-3.5 5h4L11 21"/></symbol>
     <symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/></symbol>
@@ -49,19 +43,16 @@
     <symbol id="firefly" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 10 4a6.5 6.5 0 0 0 10 10.5ZM17 4v4m-2-2h4"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l12-8Z" fill="currentColor"/></symbol>
-    <symbol id="house" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9m-18-2v12h16V9M9 21v-8h6v8"/></symbol>
-    <symbol id="door" viewBox="0 0 24 24"><path d="M5 22V2h14v20M2 22h20M9 12h1"/></symbol>
-    <symbol id="clues" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9m-18-2v12h16V9M9 21v-8h6v8"/></symbol>
+        <symbol id="clues" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
     <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.5 0l4-4A4.5 4.5 0 0 0 14 3.5l-1.5 1.5M14 10a4.5 4.5 0 0 0-6.5 0l-4 4A4.5 4.5 0 0 0 10 20.5l1.5-1.5"/></symbol>
     <symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9h4m-4 4h4m6-4h4m-4 4h4"/></symbol>
-    <symbol id="crown" viewBox="0 0 24 24">
-      <path d="m2 6 5 5 5-8 5 8 5-5-3 12H5L2 6Zm3 15h14"/>
-    </symbol>
-    <symbol id="cube" viewBox="0 0 24 24">
+        <symbol id="cube" viewBox="0 0 24 24">
       <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/>
     </symbol>
     <symbol id="flourish" viewBox="0 0 420 24">
@@ -71,50 +62,63 @@
   </svg>
 
   <a class="skip" href="#mesa">Pular para o conteúdo</a>
+  <div class="bar">
+  <div class="wrap topbar">
+    <a class="brand" href="#inicio" aria-label="Távola beta, início">
+      <img src="assets/logo.webp" width="52" height="52" alt="">
+      Távola <span class="beta">Beta</span>
+    </a>
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="nav" aria-label="Navegação principal">
+      <a href="#mesa">A mesa</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#comecar">Como começar</a>
+      <a href="#guia">Guia</a>
+      <a href="novidades.html">Novidades</a>
+    </nav>
+    <a class="button primary get" href="#baixar">Baixar</a>
+  </div>
+  </div>
   <header id="inicio" class="hero">
-    <div class="wrap topbar">
-      <a class="brand" href="#inicio" aria-label="Távola beta, início">
-        <img src="assets/logo.webp" width="52" height="52" alt="">
-        Távola <span class="beta">Beta</span>
-      </a>
-      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-      <nav id="nav" aria-label="Navegação principal">
-        <a href="#mesa">A mesa</a>
-        <a href="#ferramentas">Ferramentas</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#comecar">Como começar</a>
-        <a href="#guia">Guia</a>
-      </nav>
-      <a class="button primary get" href="#baixar">Baixar</a>
-    </div>
-
     <div class="wrap intro">
       <div class="hero-copy">
-        <p class="eyebrow">Mesa virtual de RPG presencial</p>
         <h1>Távola</h1>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
         <p class="motto">Mestre na mesa, mundo na TV.</p>
-        <p class="lead">Revele mapas e conduza a aventura pelo PC ou celular. <strong>A Távola é grátis.</strong></p>
+        <p class="lead"><strong>Programa grátis para Windows</strong> que transforma sua TV no mapa do RPG presencial. Só o Mestre instala e conduz tudo pelo PC ou celular.</p>
         <div class="downloads">
           <a class="button primary" href="https://github.com/contequiZ/mesa-vtt-versoes/releases/latest/download/Tavola-instalador.exe">
-            <svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Baixar para Windows
+            <svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Baixar para Windows <span data-size="pc">333 MB</span>
           </a>
           <a class="button" href="https://github.com/contequiZ/mesa-vtt-versoes/releases/latest/download/Tavola.apk">
-            <svg class="icon" aria-hidden="true"><use href="#android"/></svg>Android (APK)
+            <svg class="icon" aria-hidden="true"><use href="#android"/></svg>Android (APK) <span data-size="android">23 MB</span>
           </a>
-          <button class="button copy" type="button"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span role="status">Copiar link para o PC</span></button>
+          <button class="button copy" type="button"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span role="status">Enviar link para o meu PC</span></button>
         </div>
+        <a class="version" href="novidades.html"><!-- versão -->Versão 0.2.32, 28 de dezembro de 2026<!-- /versão --></a>
+        <details class="warning">
+          <summary>O Windows mostrou um aviso?</summary>
+          <p>Isso acontece porque o instalador ainda não tem assinatura digital. Se você baixou por este site, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</p>
+        </details>
       </div>
       <div class="tv-frame hero-tv">
         <div class="display">
           <img id="hero-screen" src="assets/medieval-rua.webp" alt="Vila medieval em 3D ao entardecer, com feira e casas iluminadas" fetchpriority="high">
           <canvas id="mist" width="480" height="300" aria-hidden="true"></canvas>
+          <video id="tour" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+          <p id="tour-step" aria-hidden="true"></p>
+          <button class="pause" id="tour-pause" type="button" aria-label="Pausar vídeo" hidden><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
         </div>
       </div>
     </div>
 
+    <ul class="wrap reasons" aria-label="Por que usar a Távola">
+      <li><strong>Os jogadores não instalam nada</strong> Eles olham para a TV e jogam com os próprios dados e fichas de papel.</li>
+      <li><strong>O mapa fica pronto na hora</strong> Sorteie vilas, casas e masmorras já mobiliadas, em 2D e 3D.</li>
+      <li><strong>Funciona sem internet</strong> Depois de instalada, a Távola e as suas campanhas ficam no seu PC.</li>
+    </ul>
     <div class="wrap styles" role="group" aria-labelledby="style-label">
       <h2 class="eyebrow" id="style-label">Estilo da mesa</h2>
       <div class="style-options">
@@ -148,135 +152,148 @@
   </header>
 
   <main>
-    <section id="mesa" class="wrap section">
+    <div class="horizon to-a" data-strip="a" aria-hidden="true"><i class="far"></i><i class="near"></i><i class="rim"></i><i class="ground"></i><i class="front left"></i><i class="front right"></i></div>
+    <section id="mesa" class="wrap section land">
       <div class="section-heading">
         <h2>A mesa em ação</h2>
-        <p>Escolha uma cena e veja o que aparece na TV dos jogadores.</p>
       </div>
-      <div class="demo">
-        <div class="tv-frame">
-          <div class="display">
-            <img id="show" src="assets/mundo-rotas.webp" alt="Mapa-múndi com reinos e rotas de viagem" loading="lazy">
-          </div>
-        </div>
-        <div class="controls">
-          <h3><svg class="icon" aria-hidden="true"><use href="#tv"/></svg>TV dos jogadores</h3>
-          <div class="commands" role="group" aria-label="Comandos do Mestre">
-            <button data-scene="mundo-rotas" aria-pressed="true">Mapa-múndi</button>
-            <button data-scene="3d-tv-dentro" aria-pressed="false">Taverna em 3D</button>
-            <button data-scene="tv-dialogo" aria-pressed="false">Diálogo</button>
-            <button data-scene="tv-pistas" aria-pressed="false">Pistas</button>
-            <button data-scene="tv-chefe" aria-pressed="false">Entrada de chefe</button>
-          </div>
-          <p class="note">O grupo vê só o que você escolhe. Suas notas, fichas e segredos ficam no PC.</p>
-        </div>
+      <div class="commands" role="group" aria-label="Comandos do Mestre">
+        <button data-scene="taverna" data-note="O grupo vê o mapa. Os painéis ficam só com você." aria-pressed="true">Abrir a taverna</button>
+        <button data-scene="tempestade" data-note="Um clique na aba Clima e a chuva cai na TV." aria-pressed="false">Fazer chover</button>
+        <button data-scene="fala" data-note="Escreva a fala e o retrato aparece para o grupo." aria-pressed="false">Falar como Odo</button>
+        <button data-scene="coberta" data-note="Você enxerga tudo. A TV mostra só o que você revelou." aria-pressed="false">Revelar a cripta</button>
+        <button data-scene="chefe" data-note="A TV escurece, a câmera vai até ele e a música muda." aria-pressed="false">Chamar o chefe</button>
+        <button data-scene="3d" data-note="A mesma taverna, agora em maquete." aria-pressed="false">Mudar para 3D</button>
       </div>
-      <div class="devices">
+      <p class="note" aria-live="polite">O grupo vê o mapa. Os painéis ficam só com você.</p>
+      <div class="screens">
         <article class="pc">
           <h3><svg class="icon" aria-hidden="true"><use href="#screen"/></svg>PC do Mestre</h3>
-          <p>Prepare cenas e conduza a sessão sem internet.</p>
-          <button class="capture" data-preview="PC do Mestre" aria-label="Ampliar a tela do Mestre">
-            <img src="assets/mesa.webp" alt="Mapa e painel de personagens no computador do Mestre" loading="lazy">
+          <button class="capture" data-preview="PC do Mestre" aria-label="Ampliar: PC do Mestre">
+            <img src="assets/duas-taverna-pc.webp" alt="Taverna no PC do Mestre" width="1600" height="900" loading="lazy">
+            <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
             <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
           </button>
-        </article>
-        <article class="remote">
-          <h3><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Celular do Mestre</h3>
-          <p>Controle a TV, o som e os turnos pelo Wi-Fi.</p>
-          <button class="capture" data-preview="Controle remoto" aria-label="Ampliar a tela do controle remoto">
-            <img src="assets/cel-tv.webp" alt="Comandos da câmera da TV no celular do Mestre" loading="lazy">
-            <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-          </button>
-        </article>
-      </div>
-    </section>
-
-    <section id="ferramentas" class="wrap section">
-      <div class="section-heading">
-        <h2>Ferramentas que mudam a mesa</h2>
-        <p>Detalhes pequenos para você, que fazem o grupo se inclinar para ver a TV.</p>
-      </div>
-
-      <article class="weather">
-        <div class="sky">
-          <img src="assets/medieval-clima-sol.webp" alt="Rua medieval em dia de sol" loading="lazy">
-          <div class="commands" role="group" aria-label="Clima da cena">
-            <button data-weather="sol" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>Sol</button>
-            <button data-weather="tempestade" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#storm"/></svg>Tempestade</button>
-            <button data-weather="neve" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#snow"/></svg>Neve</button>
-            <button data-weather="neblina" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#fogbank"/></svg>Neblina</button>
-            <button data-weather="folhas" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>Folhas</button>
-            <button data-weather="vagalumes" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#firefly"/></svg>Vaga-lumes</button>
-          </div>
-        </div>
-        <div class="tool-copy">
-          <h3>O tempo obedece a você</h3>
-          <p>Troque o clima e a mesma rua conta outra história, no mapa 2D e no 3D. Há também chuva, brasas, areia e cinzas, com intensidade, vento e relâmpagos.</p>
-          <p>Ligue o <strong>relógio do jogo</strong> e o dia vira noite sozinho enquanto a aventura anda.</p>
-        </div>
-      </article>
-
-      <article class="layouts">
-        <div class="tool-copy">
-          <h3>A tela do Mestre do seu jeito</h3>
-          <p>Escolha uma disposição pronta ou monte a sua: roteiro, iniciativa, grupo, som, dados e prévia da TV, cada peça onde você quiser.</p>
-          <div class="commands" role="group" aria-label="Disposições da tela">
-            <button data-layout="disp-controle" aria-pressed="true">Mesa de controle</button>
-            <button data-layout="disp-escudo" aria-pressed="false">Escudo do Mestre</button>
-            <button data-layout="disp-livre" aria-pressed="false">Mapa livre</button>
-            <button data-layout="disp-montar" aria-pressed="false">Montada por você</button>
-          </div>
-        </div>
-        <button class="capture" data-preview="Mesa de controle" aria-label="Ampliar a disposição da tela">
-          <img src="assets/disp-controle.webp" alt="Disposição Mesa de controle" loading="lazy" width="1200" height="675">
-          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-        </button>
-      </article>
-
-      <h3 class="more">Para surpreender o grupo</h3>
-      <div class="gallery tricks">
-        <button class="capture" data-preview="Enigmas" data-full="assets/tv-enigma.webp"><img src="assets/t-enigma.webp" alt="Pedras com runas acesas na TV" loading="lazy" width="720" height="405"><strong>Enigmas</strong><span>Pedras, alavancas e códigos na TV. O grupo decide e você mexe.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
-        <button class="capture" data-preview="Teste em grupo" data-full="assets/tv-grupo.webp"><img src="assets/t-grupo.webp" alt="Quatro heróis com o resultado de cada teste e o aviso de que o grupo conseguiu" loading="lazy" width="720" height="405"><strong>Teste em grupo</strong><span>Cada herói passa ou falha, e a TV anuncia se o grupo conseguiu.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
-        <button class="capture" data-preview="Loja" data-full="assets/tv-loja.webp"><img src="assets/t-loja.webp" alt="Cardápio da taverna com preços e itens esgotados" loading="lazy" width="720" height="405"><strong>Loja</strong><span>Preços, estoque e itens esgotados em um cartaz para o grupo.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
-        <button class="capture" data-preview="Viagem no mapa" data-full="assets/tv-viagem.webp"><img src="assets/t-viagem.webp" alt="Rota vermelha sobre uma ilha, no dia 4 de 5" loading="lazy" width="720" height="405"><strong>Viagem no mapa</strong><span>A rota avança dia a dia enquanto você narra a estrada.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
-        <button class="capture" data-preview="Anteriormente..." data-full="assets/tv-abertura.webp"><img src="assets/t-abertura.webp" alt="Personagem encapuzado com a frase de abertura da sessão" loading="lazy" width="720" height="405"><strong>Anteriormente...</strong><span>Abra a sessão com imagens e frases do que já aconteceu.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
-        <button class="capture" data-preview="Roda de ações" data-full="assets/token-menu.webp"><img src="assets/t-roda.webp" alt="Roda em volta do token com vida, condição, luz, combate, efeito e ocultar" loading="lazy" width="720" height="405"><strong>Roda de ações</strong><span>Vida, condição, luz e efeito em volta do token, sem abrir painel.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
-      </div>
-    </section>
-
-    <section id="recursos" class="parchment">
-      <div class="wrap section">
-        <div class="section-heading">
-          <h2>Em volta da Távola</h2>
-          <p>Escolha um lugar à mesa para ver o que o grupo vai encontrar na TV.</p>
-        </div>
-        <div class="round-table" role="group" aria-label="Recursos da Távola">
-          <div class="seats">
-            <button aria-pressed="true" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Mapas em 3D</button>
-            <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#house"/></svg>Vilas e cidades</button>
-            <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#door"/></svg>Interiores</button>
-            <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#crown"/></svg>Entrada de chefe</button>
-            <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#clues"/></svg>Quadro de pistas</button>
-            <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#map"/></svg>Mapa-múndi</button>
-          </div>
-          <article id="feature" aria-live="off">
-            <button class="capture" data-preview="Mapas em 3D" aria-label="Ampliar imagem de Mapas em 3D">
-              <img src="assets/medieval-alto.webp" alt="Vila medieval vista do alto em 3D" loading="lazy">
+          <div class="remote">
+            <button class="capture" data-preview="Controle remoto" aria-label="Ampliar o controle remoto">
+              <img src="assets/cel-tv.webp" alt="Comandos da câmera da TV no celular do Mestre" loading="lazy">
               <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
             </button>
-            <div class="feature-copy">
-              <h3>Mapas em 3D</h3>
-              <p>Mostre a vila do alto, desça até a rua e entre na taverna com o grupo.</p>
+            <p>Use o celular Android como controle da TV pelo Wi-Fi.</p>
+          </div>
+        </article>
+        <article class="tv">
+          <h3><svg class="icon" aria-hidden="true"><use href="#tv"/></svg>TV dos jogadores</h3>
+          <div class="tv-frame">
+            <button class="capture" data-preview="TV dos jogadores" aria-label="Ampliar: TV dos jogadores">
+              <img src="assets/duas-taverna-tv.webp" alt="Taverna na TV dos jogadores" width="1600" height="900" loading="lazy">
+              <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+              <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="horizon to-b" data-strip="b" aria-hidden="true"><i class="far"></i><i class="near"></i><i class="rim"></i><i class="ground"></i><i class="front left"></i><i class="front right"></i></div>
+    <section id="recursos" class="land">
+      <div class="wrap section">
+        <div class="tavern">
+          <div class="section-heading">
+            <h2>Em volta da Távola</h2>
+            <p>Escolha um lugar à mesa para ver o que o grupo vai encontrar na TV.</p>
+          </div>
+          <div class="tv-frame table-tv" role="region" aria-roledescription="carrossel" aria-label="Imagens do lugar escolhido">
+            <div class="display">
+              <button class="capture" data-preview="Do 2D ao 3D" aria-label="Ampliar imagem de Do 2D ao 3D">
+                <img src="assets/tv-grande-voo.webp" alt="Mapa plano de uma vila virando maquete em 3D" loading="lazy">
+                <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+                <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+              </button>
+              <div class="slide-bar">
+                <p class="slide-title">O mapa ganha vida</p>
+                <div class="dots" role="group" aria-label="Escolher imagem"></div>
+                <button class="pause" aria-label="Pausar imagens"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="round-table" role="group" aria-label="Recursos da Távola">
+            <img class="tabletop" src="assets/cenario/medieval-mesa.webp" alt="" width="1400" height="1400" loading="lazy">
+            <img class="emblem" src="assets/logo.webp" alt="" loading="lazy">
+            <div class="seats">
+              <button aria-pressed="true" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span>Do 2D ao 3D</span></button>
+              <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#house"/></svg><span>Mundos prontos</span></button>
+              <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#tv"/></svg><span>TV como palco</span></button>
+              <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>Celular do Mestre</span></button>
+              <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#clues"/></svg><span>Quadro de pistas</span></button>
+              <button aria-pressed="false" aria-controls="feature"><svg class="icon" aria-hidden="true"><use href="#map"/></svg><span>Mapa-múndi</span></button>
+            </div>
+          </div>
+          <article id="feature" aria-live="polite">
+            <h3>Do 2D ao 3D</h3>
+            <p>O mapa plano vira maquete na hora. Mostre a vila do alto e desça até a rua.</p>
+            <div class="turns">
+              <button class="button" data-turn="-1" aria-label="Lugar anterior"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <span><b>1</b> de 6</span>
+              <button class="button" data-turn="1" aria-label="Próximo lugar"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
             </div>
           </article>
         </div>
-        <h3 class="more">No painel do Mestre</h3>
-        <div class="gallery"></div>
-        <p class="also"><strong>E ainda:</strong> dados com rolagem secreta, relógios de ameaça, diálogos, planejamento da sessão e backup diário da campanha.</p>
+        <div id="ferramentas">
+          <article class="weather">
+            <button class="sky" data-preview="O clima da cena" aria-label="Ampliar: O clima da cena">
+              <img src="assets/medieval-clima-tempestade.webp" alt="Rua medieval numa noite de tempestade" loading="lazy">
+              <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+            </button>
+            <div class="tool-copy">
+              <h3>O clima da cena</h3>
+              <p>Troque o clima no mapa 2D ou 3D. O relógio do jogo faz o dia virar noite.</p>
+            </div>
+            <div class="commands" role="group" aria-label="Clima da cena">
+              <button data-weather="sol" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>Sol</button>
+              <button data-weather="tempestade" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#storm"/></svg>Tempestade</button>
+              <button data-weather="neve" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#snow"/></svg>Neve</button>
+              <button data-weather="neblina" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#fogbank"/></svg>Neblina</button>
+              <button data-weather="folhas" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>Folhas</button>
+              <button data-weather="vagalumes" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#firefly"/></svg>Vaga-lumes</button>
+            </div>
+          </article>
+          <article class="layouts">
+            <button class="capture" data-preview="Mesa de controle" aria-label="Ampliar a disposição da tela">
+              <img src="assets/disp-controle.webp" alt="Disposição Mesa de controle" loading="lazy" width="1200" height="675">
+              <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+            </button>
+            <div class="tool-copy">
+              <h3>A tela do Mestre do seu jeito</h3>
+              <p>Escolha uma disposição ou organize os painéis do seu jeito.</p>
+            </div>
+            <div class="commands" role="group" aria-label="Disposições da tela">
+              <button data-layout="disp-controle" aria-pressed="true">Mesa de controle</button>
+              <button data-layout="disp-escudo" aria-pressed="false">Escudo do Mestre</button>
+              <button data-layout="disp-livre" aria-pressed="false">Mapa livre</button>
+              <button data-layout="disp-montar" aria-pressed="false">Montada por você</button>
+            </div>
+          </article>
+        </div>
+        <div class="gallery-head">
+          <h3>O resto da sessão também está aqui</h3>
+      </div>
+        <div class="gallery" id="gallery">
+          <button class="capture" data-preview="Cenas e mapas" data-full="assets/nova-cena.webp"><img src="assets/g-cenas.webp" alt="Escolha de um mapa na janela Nova cena" loading="lazy" width="720" height="480"><strong>Cenas e mapas</strong><span>Use um mapa pronto, uma imagem sua ou desenhe do zero.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="capture" data-preview="Masmorras" data-full="assets/nova-masmorra.webp"><img src="assets/g-masmorras.webp" alt="Planta de uma masmorra com portas, armadilhas e tesouros" loading="lazy" width="720" height="480"><strong>Masmorras</strong><span>Gere salas, portas, armadilhas e monstros em segundos.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="capture" data-preview="Combate e iniciativa" data-full="assets/combate.webp"><img src="assets/g-combate.webp" alt="Ordem dos turnos sobre o mapa, com o próximo da vez" loading="lazy" width="720" height="480"><strong>Combate e iniciativa</strong><span>A vez de cada um aparece na TV, e você avança com um clique.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="capture" data-preview="Fichas de D&amp;D 5e" data-full="assets/ficha-2024.webp"><img src="assets/g-fichas.webp" alt="Escolha da classe, espécie e antecedente nas regras de 2024" loading="lazy" width="720" height="480"><strong>Fichas de D&amp;D 5e</strong><span>Regras de 2014 ou 2024, com magias, itens e ataques.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="capture" data-preview="Bestiário" data-full="assets/p-bestiario.webp"><img src="assets/g-bestiario.webp" alt="Lista de criaturas com classe de armadura e pontos de vida" loading="lazy" width="720" height="480"><strong>Bestiário</strong><span>Busque criaturas e monte encontros na dificuldade certa.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="capture" data-preview="Biblioteca" data-full="assets/p-biblioteca.webp"><img src="assets/g-biblioteca.webp" alt="Mesas, tesouro, poção e espada marcados como favoritos" loading="lazy" width="720" height="480"><strong>Biblioteca</strong><span>Arraste móveis, tesouros e tokens para o mapa.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="capture" data-preview="Som e trilha" data-full="assets/p-som-mixer.webp"><img src="assets/g-som.webp" alt="Volumes de música, ambiente e efeitos" loading="lazy" width="720" height="480"><strong>Som e trilha</strong><span>Misture música, ambiente e efeitos enquanto narra.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="capture" data-preview="Histórias prontas" data-full="assets/historias.webp"><img src="assets/g-historias.webp" alt="Catálogo de aventuras com filtros por estilo e nível" loading="lazy" width="720" height="480"><strong>Histórias prontas</strong><span>Baixe uma aventura com mapas, monstros e roteiro.</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+        <p class="also"><strong>E ainda:</strong> roda de ações no token, dados com rolagem secreta, diálogos, planejamento da sessão e backup diário da campanha.</p>
       </div>
     </section>
 
-    <section id="comecar" class="wrap section">
+    <div class="horizon to-c" data-strip="a" aria-hidden="true"><i class="far"></i><i class="near"></i><i class="rim"></i><i class="ground"></i><i class="front left"></i><i class="front right"></i></div>
+    <section id="comecar" class="wrap section land">
       <div class="section-heading">
         <h2>Sua primeira mesa</h2>
         <p>Você precisa de um PC com Windows e uma TV ou projetor como segundo monitor. O celular Android é opcional.</p>
@@ -300,31 +317,32 @@
         </li>
         <li>
           <h3>Conecte o celular</h3>
-          <p>Use o mesmo Wi-Fi do PC. No computador, abra <strong>Ajustes da mesa → Conectar o celular</strong>. Leia o código QR com a câmera do Android e abra o link para instalar o app ou entrar na mesa.</p>
+          <p>Use o mesmo Wi-Fi do PC. No computador, abra <strong>Ajustes da mesa</strong> e clique em <strong>Conectar o celular</strong>. Leia o código QR com a câmera do Android e abra o link para instalar o app ou entrar na mesa.</p>
         </li>
       </ol>
       <p class="tip"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>Quer praticar primeiro? Abra o <strong>Passeio guiado</strong> na tela inicial e experimente a aventura de exemplo.</span></p>
     </section>
 
-    <section id="guia">
+    <div class="horizon to-d" data-strip="b" aria-hidden="true"><i class="far"></i><i class="near"></i><i class="rim"></i><i class="ground"></i><i class="front left"></i><i class="front right"></i></div>
+    <section id="guia" class="land">
       <div class="wrap section">
         <div class="section-heading">
           <h2>Guia do Mestre</h2>
-          <p>O mesmo guia que vem no programa, com 23 capítulos ilustrados. Vá direto ao que você precisa.</p>
+          <p><strong>Quer conhecer mais?</strong> Acesse o guia e veja tudo o que a Távola faz, em 23 capítulos ilustrados. É o mesmo que vem no programa.</p>
           <a class="button primary" href="guia/index.html"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Abrir o guia completo</a>
         </div>
         <div class="chapters">
-          <div>
-            <h3>Primeiros passos</h3>
+          <details open>
+            <summary>Primeiros passos</summary>
             <ul>
               <li><a href="guia/index.html#comecar">Instalar e criar a mesa</a></li>
               <li><a href="guia/index.html#tela">Conhecer a tela</a></li>
               <li><a href="guia/index.html#tv">A TV dos jogadores</a></li>
               <li><a href="guia/index.html#celular">O celular como controle</a></li>
             </ul>
-          </div>
-          <div>
-            <h3>Montar o mundo</h3>
+          </details>
+          <details open>
+            <summary>Montar o mundo</summary>
             <ul>
               <li><a href="guia/index.html#cenas">Cenas e mapas</a></li>
               <li><a href="guia/index.html#ferramentas">Ferramentas de desenho</a></li>
@@ -334,9 +352,9 @@
               <li><a href="guia/index.html#3d">Visão 3D</a></li>
               <li><a href="guia/index.html#diario">Diário do mundo</a></li>
             </ul>
-          </div>
-          <div>
-            <h3>Conduzir a sessão</h3>
+          </details>
+          <details open>
+            <summary>Conduzir a sessão</summary>
             <ul>
               <li><a href="guia/index.html#tokens">Tokens</a></li>
               <li><a href="guia/index.html#fichas">Personagens e fichas</a></li>
@@ -347,22 +365,33 @@
               <li><a href="guia/index.html#som">Som e trilha</a></li>
               <li><a href="guia/index.html#roteiro">História e planejamento</a></li>
             </ul>
-          </div>
-          <div>
-            <h3>Ir mais rápido</h3>
+          </details>
+          <details open>
+            <summary>Ir mais rápido</summary>
             <ul>
               <li><a href="guia/index.html#botoes">Botões de atalho</a></li>
               <li><a href="guia/index.html#atalhos">Atalhos de teclado</a></li>
               <li><a href="guia/index.html#backup">Backup e atualizações</a></li>
               <li><a href="guia/index.html#problemas">Se algo der errado</a></li>
             </ul>
-          </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <section id="perguntas" class="wrap section">
-      <div class="section-heading"><h2>Perguntas frequentes</h2></div>
+    <section id="perguntas" class="wrap section land">
+      <div class="section-heading">
+        <h2>Perguntas frequentes</h2>
+        <div id="contato">
+          <h3>Conte como foi a sua mesa</h3>
+          <p>Achou um erro ou teve uma ideia? Abre um formulário do Google, e o contato é opcional.</p>
+          <div class="commands">
+            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSc5Bi6F3NCHHbS4IDdnem9nh2zxlwnmjsIqmrfTc5sFw7paXg/viewform?usp=pp_url&amp;entry.1339380163=Site&amp;entry.1943741680=Problema" target="_blank" rel="noopener">Relatar um problema</a>
+            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSc5Bi6F3NCHHbS4IDdnem9nh2zxlwnmjsIqmrfTc5sFw7paXg/viewform?usp=pp_url&amp;entry.1339380163=Site&amp;entry.1943741680=Sugest%C3%A3o" target="_blank" rel="noopener">Sugerir uma ideia</a>
+            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSc5Bi6F3NCHHbS4IDdnem9nh2zxlwnmjsIqmrfTc5sFw7paXg/viewform?usp=pp_url&amp;entry.1339380163=Site&amp;entry.1943741680=Avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Avaliar</a>
+          </div>
+        </div>
+      </div>
       <div class="questions">
         <details>
           <summary>Preciso de internet para jogar?</summary>
@@ -378,7 +407,7 @@
         </details>
         <details>
           <summary>Posso usar meus próprios mapas?</summary>
-          <p>Sim. Arraste uma imagem para a mesa ou escolha <strong>Cenas → Nova cena → Imagem</strong>. A Távola aceita PNG, JPG, WEBP, vídeo e mapas do Dungeondraft em .dd2vtt.</p>
+          <p>Sim. Arraste uma imagem para a mesa ou escolha <strong>Cenas</strong>, <strong>Nova cena</strong> e <strong>Imagem</strong>. A Távola aceita PNG, JPG, WEBP, vídeo e mapas do Dungeondraft em .dd2vtt.</p>
         </details>
         <details>
           <summary>Como proteger o acesso pelo Wi-Fi?</summary>
@@ -399,14 +428,18 @@
         </div>
         <div class="downloads">
           <a class="button primary" href="https://github.com/contequiZ/mesa-vtt-versoes/releases/latest/download/Tavola-instalador.exe">
-            <svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Baixar para Windows
+            <svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Baixar para Windows <span data-size="pc">333 MB</span>
           </a>
           <a class="button" href="https://github.com/contequiZ/mesa-vtt-versoes/releases/latest/download/Tavola.apk">
-            <svg class="icon" aria-hidden="true"><use href="#android"/></svg>Android (APK)
+            <svg class="icon" aria-hidden="true"><use href="#android"/></svg>Android (APK) <span data-size="android">23 MB</span>
           </a>
-          <button class="button copy" type="button"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span role="status">Copiar link para o PC</span></button>
+          <button class="button copy" type="button"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span role="status">Enviar link para o meu PC</span></button>
         </div>
-        <p class="notice">O instalador do Windows não é assinado. O SmartScreen pode pedir “Executar assim mesmo”.</p>
+        <a class="version" href="novidades.html"><!-- versão -->Versão 0.2.32, 28 de dezembro de 2026<!-- /versão --></a>
+        <details class="warning">
+          <summary>O Windows mostrou um aviso?</summary>
+          <p>Isso acontece porque o instalador ainda não tem assinatura digital. Se você baixou por este site, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -414,14 +447,17 @@
   <footer class="wrap">
     <a class="brand" href="#inicio"><img src="assets/logo.webp" alt="" width="40" height="40" loading="lazy">Távola</a>
     <p>© 2026 contequiZ. Távola é um projeto independente, gratuito e em beta, sem vínculo com a Wizards of the Coast.</p>
-    <div class="footer-links"><a href="guia/index.html">Guia do Mestre</a><a href="creditos.html">Créditos e licenças</a><a href="#inicio">Voltar ao topo</a></div>
+    <div class="footer-links"><a href="guia/index.html">Guia do Mestre</a><a href="novidades.html">Novidades</a><a href="creditos.html">Créditos e licenças</a><a href="#contato">Contato</a><a href="#inicio">Voltar ao topo</a></div>
   </footer>
   <dialog aria-labelledby="caption">
     <div class="dialog-bar">
       <h3 id="caption"></h3>
       <button id="close" aria-label="Fechar imagem"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
     </div>
-    <img id="enlarged" alt="">
+    <div class="preview">
+      <img id="enlarged" alt="">
+      <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+    </div>
   </dialog>
 </body>
 </html>
