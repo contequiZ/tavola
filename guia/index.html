@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Távola — guia do Mestre</title>
+<link rel="icon" href="../assets/logo.webp">
+<style>
+@font-face{font-family:Cinzel;src:url(../assets/cinzel-latin-700-normal.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:Inter;src:url(../assets/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.voltar{display:flex;align-items:center;gap:10px;padding:12px 20px;font-weight:600;text-decoration:none;background:#07080f;border-bottom:1px solid var(--line)}
+.voltar:hover{text-decoration:underline}
+</style>
+<style>
+:root{color-scheme:dark;--bg:#0b0d16;--bg2:#121527;--card:#171a2e;--line:#2a2e4a;--ink:#eceaf4;--mute:#a3a6c2;--gold:#e0b44a;--gold2:#f5d88a;--red:#e2574c;--teal:#4fc3a1;--violet:#8b7cf6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold2)}
+h1,h2,h3{font-family:Cinzel,serif;letter-spacing:.02em;line-height:1.15;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+kbd{display:inline-block;min-width:1.7em;padding:1px 7px;border:1px solid #444a72;border-bottom-width:3px;border-radius:6px;background:#1d2140;font:600 13px/1.5 Inter,sans-serif;color:var(--gold2);text-align:center}
+
+/* topo */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 80% -10%,#3a2a6b 0%,transparent 60%),radial-gradient(900px 400px at 0% 0%,#4a3510 0%,transparent 55%),var(--bg);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border:1px solid #5b4a1e;border-radius:999px;color:var(--gold2);font-size:13px;font-weight:600;background:#2a2210}
+.hero h1{font-size:clamp(34px,5vw,58px);margin:16px 0 12px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#d6d4e6;max-width:560px;margin:0 0 22px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px}
+.trio div{background:#ffffff0a;border:1px solid var(--line);border-radius:14px;padding:12px}
+.trio b{display:block;font-size:15px;color:#fff}
+.trio span{font-size:13px;color:var(--mute)}
+.devices{position:relative}
+.devices svg{width:100%;height:auto}
+
+/* navegação */
+nav.toc{position:sticky;top:0;z-index:20;background:#0b0d16e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--mute);font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid transparent}
+nav.toc a:hover,nav.toc a.on{color:var(--gold2);border-color:#5b4a1e;background:#2a2210}
+
+/* seções */
+section.s{padding:64px 0;border-bottom:1px solid var(--line)}
+section.s:nth-of-type(even){background:var(--bg2)}
+.head{display:flex;gap:16px;align-items:flex-start;margin-bottom:28px}
+.num{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#f0c75e,#b98a22);color:#1b1404;font:800 24px Cinzel,serif;box-shadow:0 6px 20px #e0b44a33}
+.head h2{font-size:clamp(26px,3vw,36px);color:#fff}
+.head p{margin:6px 0 0;color:var(--mute);max-width:760px}
+.grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.grid2.rev{grid-template-columns:1fr 1.45fr}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* imagens com marcadores */
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px #0008;cursor:zoom-in;background:#000}
+.shot.crop{aspect-ratio:var(--ar,8/5)}
+.shot.crop img{position:absolute;width:var(--w,200%);max-width:none;left:var(--x,-57.5%);top:var(--y,-44%)}
+.shot.crop figcaption{left:auto;right:10px}
+.shot figcaption{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:8px;background:#000b;color:#fff;font-size:12px;font-weight:600}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font:800 14px Inter;box-shadow:0 0 0 4px #e2574c55,0 4px 12px #0009;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #e2574c22,0 4px 12px #0009}}
+@media (prefers-reduced-motion:reduce){.pin{animation:none}}
+
+/* listas */
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ol.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ol.steps li i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:800;font-size:13px}
+ol.steps li b{color:#fff}
+.tip{border-left:4px solid var(--gold);background:#2a2210;border-radius:0 12px 12px 0;padding:12px 16px;color:#f1e4bd}
+.tip b{color:var(--gold2)}
+.warn{border-left-color:var(--violet);background:#1e1a3d;color:#d9d4ff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.chip b{color:var(--gold2)}
+
+/* celular */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.ph{max-width:270px;width:100%;justify-self:center}
+.phone{border:10px solid #23263c;border-radius:34px;overflow:hidden;box-shadow:0 20px 50px #0009;background:#000;cursor:zoom-in}
+.phone + p,.ph p{margin:10px 2px 0;font-size:14px;color:var(--mute);text-align:center}
+.ph b{display:block;color:#fff;font-size:16px}
+
+/* QR */
+.qrbox{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qrbox img{width:150px;height:150px;border-radius:10px;flex:none}
+
+/* atalhos */
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.keys div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.keys h3{font-size:16px;color:var(--gold2);margin-bottom:10px}
+.keys p{margin:6px 0;display:flex;gap:10px;align-items:baseline;font-size:14px}
+.keys p kbd{flex:none}
+
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:50;background:#000d;display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-width:96vw;max-height:92vh;border-radius:10px}
+
+@media (max-width:900px){
+  .hero .wrap,.grid2,.grid2.rev{grid-template-columns:1fr}
+  .keys{grid-template-columns:1fr 1fr}
+  .phones{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .keys,.phones,.trio{grid-template-columns:1fr}
+  .pin{width:24px;height:24px;font-size:12px}
+  .qrbox{flex-direction:column;text-align:center}
+}
+
+/* guia completo: índice lateral, painéis, tabelas e perguntas */
+html{scroll-padding-top:24px}
+nav.toc{position:static;background:none;backdrop-filter:none;border:0}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1480px;margin:0 auto}
+aside.idx{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:24px 12px 40px 20px;border-right:1px solid var(--line);scrollbar-width:thin}
+aside.idx b{display:block;margin:0 10px 10px;font:700 15px Cinzel,serif;color:var(--gold)}
+aside.idx a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;color:var(--mute);font-size:14px;line-height:1.35;text-decoration:none}
+aside.idx a span{flex:none;width:20px;text-align:right;color:#6d7196}
+.ic{flex:none;width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+aside.idx a:hover .ic,aside.idx a.on .ic{stroke:var(--gold2)}
+aside.idx a:hover,aside.idx a.on{background:#2a2210;color:var(--gold2)}
+details.idxm{display:none}
+main{min-width:0}
+section.s{padding:56px 0}
+section.s .wrap{max-width:1120px;padding:0 32px}
+section.s h3{margin:34px 0 14px;font-size:20px;color:var(--gold2)}
+.stack>h3:first-child{margin-top:0}
+.num{width:auto;min-width:52px;padding:0 8px}
+.mt{margin-top:24px}
+ul.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+ul.pts li{position:relative;padding-left:20px}
+ul.pts li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+ul.pts b,td b,p b{color:#fff}
+figure.shot{margin:0}
+.shot img{width:100%}
+.shot figcaption{position:static;display:block;border-radius:0;background:#171a2e;border-top:1px solid var(--line);color:#c9cae0;padding:7px 12px}
+.pin{pointer-events:none}
+.pw{position:relative;line-height:0}.pw .pin{line-height:1}
+.shot.cut img{aspect-ratio:480/640;object-fit:cover;object-position:top}
+.side{display:grid;grid-template-columns:minmax(0,1fr) var(--s,320px);gap:28px;align-items:start}
+.side figure+figure,figure.mt{margin-top:18px}
+figure.mt{margin-top:24px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-bottom:20px}
+.trio3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;margin-bottom:20px}
+.grid2+.tb,.shot+ol.steps,.shot+ul.pts,.tb+.shot{margin-top:20px}
+.tip{margin-top:18px}
+.tb{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tb table{width:100%;border-collapse:collapse;font-size:15px}
+.tb th{background:#1d2140;color:var(--gold2);text-align:left;font-weight:600;padding:9px 14px}
+.tb td{border-top:1px solid var(--line);padding:9px 14px;vertical-align:top}
+.tb td:first-child{color:#fff;font-weight:500;min-width:130px}
+code{background:#1d2140;border-radius:5px;padding:1px 6px;font-size:.92em;color:var(--gold2)}
+.keys h3{margin-top:0!important}
+.keys p{margin:6px 0}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.faq summary{cursor:pointer;padding:13px 16px;font-weight:600;color:#fff}
+details.faq p{margin:0;padding:0 16px 14px;color:#d6d4e6}
+.phones .phone{border-width:8px;border-radius:28px}
+@media (max-width:1080px){.layout{display:block}aside.idx{display:none}details.idxm{display:block;position:sticky;top:0;z-index:20;background:#0b0d16f2;border-bottom:1px solid var(--line)}details.idxm summary{padding:13px 20px;font-weight:700;color:var(--gold2);cursor:pointer}details.idxm div{max-height:65vh;overflow-y:auto;padding:0 12px 14px;display:grid;grid-template-columns:1fr 1fr}details.idxm a{display:flex;align-items:center;gap:10px;padding:8px;text-decoration:none;font-size:14px;color:var(--ink)}html{scroll-padding-top:64px}}
+@media (max-width:820px){.side{grid-template-columns:1fr}.side>div:last-child{max-width:400px}.trio3{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){section.s{padding:40px 0}section.s .wrap{padding:0 18px}.cols,.trio3,details.idxm div{grid-template-columns:1fr}.qrbox{align-items:center}}
+@media print{aside.idx,details.idxm{display:none}.layout{display:block}}
+</style>
+</head>
+<body>
+<a class="voltar" href="../index.html"><img src="../assets/logo.webp" width="28" height="28" alt="">Voltar ao site da Távola</a>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">🎲 Guia do Mestre · Távola</span>
+      <h1>Mestre na mesa, <em>mundo na TV.</em></h1>
+      <p class="lead">A Távola é a mesa virtual para jogar D&amp;D <b>presencial</b>. Só o Mestre mexe no programa. Os jogadores só olham a TV. Este guia tem 23 capítulos: comece pelos dois primeiros e consulte o resto quando precisar.</p>
+      <div class="trio">
+        <div><b>💻 Computador</b><span>Você prepara e conduz tudo.</span></div>
+        <div><b>📺 TV</b><span>Os jogadores veem só o que você mostra.</span></div>
+        <div><b>📱 Celular</b><span>Seu controle remoto, na mão.</span></div>
+      </div>
+    </div>
+    <div class="devices" aria-hidden="true">
+      <svg viewBox="0 0 520 380">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#e0b44a"/><stop offset="1" stop-color="#8b7cf6"/></linearGradient></defs>
+        <rect x="150" y="20" width="350" height="210" rx="14" fill="#0e1020" stroke="#3a3f66" stroke-width="3"/>
+        <image href="img/tv-combate.webp" x="160" y="30" width="330" height="186" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="290" y="230" width="70" height="14" fill="#2a2e4a"/><rect x="250" y="244" width="150" height="8" rx="4" fill="#2a2e4a"/>
+        <text x="325" y="276" text-anchor="middle" fill="#a3a6c2" font-family="Inter" font-size="14" font-weight="600">TV dos jogadores</text>
+        <rect x="10" y="150" width="200" height="130" rx="10" fill="#0e1020" stroke="#3a3f66" stroke-width="3"/>
+        <image href="img/mesa.webp" x="18" y="158" width="184" height="114" preserveAspectRatio="xMidYMid slice"/>
+        <path d="M0 290h220l-14 16H14z" fill="#2a2e4a"/>
+        <text x="110" y="330" text-anchor="middle" fill="#a3a6c2" font-family="Inter" font-size="14" font-weight="600">Computador do Mestre</text>
+        <rect x="420" y="250" width="78" height="120" rx="14" fill="#0e1020" stroke="#3a3f66" stroke-width="3"/>
+        <image href="img/cel-agora.webp" x="427" y="258" width="64" height="104" preserveAspectRatio="xMidYMin slice"/>
+        <path d="M210 190 C260 150 270 140 300 120" stroke="url(#g)" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+        <path d="M420 300 C380 300 250 300 215 240" stroke="url(#g)" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-comecar" viewBox="0 0 24 24"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></symbol><symbol id="i-tela" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></symbol><symbol id="i-cenas" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></symbol><symbol id="i-ferramentas" viewBox="0 0 24 24"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"></path><path d="m8 6 2-2"></path><path d="m18 16 2-2"></path><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"></path><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol><symbol id="i-biblioteca" viewBox="0 0 24 24"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></symbol><symbol id="i-tokens" viewBox="0 0 24 24"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"></path><circle cx="12" cy="11" r="4"></circle><circle cx="12" cy="12" r="10"></circle></symbol><symbol id="i-fichas" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></symbol><symbol id="i-bestiario" viewBox="0 0 24 24"><path d="m12.5 17-.5-1-.5 1h1z"></path><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"></path><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="12" r="1"></circle></symbol><symbol id="i-dados" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"></rect><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"></path><path d="M6 18h.01"></path><path d="M10 14h.01"></path><path d="M15 6h.01"></path><path d="M18 9h.01"></path></symbol><symbol id="i-combate" viewBox="0 0 24 24"><path d="m13 19 6-6"></path><path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5"></path><path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586"></path><path d="m16 16 4 4"></path><path d="m19 21 2-2"></path><path d="m5 14 4 4"></path><path d="m5 21-2-2"></path><path d="M7.5 16.5 4 20"></path></symbol><symbol id="i-masmorra" viewBox="0 0 24 24"><path d="M10 21H2"></path><path d="M10 3H7a2 2 0 00-2 2v16"></path><path d="M14 12h.01"></path><path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z"></path><path d="M22 21h-3"></path></symbol><symbol id="i-vila" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-3d" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></symbol><symbol id="i-luz" viewBox="0 0 24 24"><path d="M12 2v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="M20 12h2"></path><path d="m19.07 4.93-1.41 1.41"></path><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></symbol><symbol id="i-som" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"></path><circle cx="18" cy="16" r="3"></circle><circle cx="6" cy="19" r="3"></circle></symbol><symbol id="i-tv" viewBox="0 0 24 24"><path d="m17 2-5 5-5-5"></path><rect width="20" height="15" x="2" y="7" rx="2"></rect></symbol><symbol id="i-roteiro" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></symbol><symbol id="i-diario" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol><symbol id="i-botoes" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></symbol><symbol id="i-celular" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></symbol><symbol id="i-backup" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h2"></path><path d="M20 8v11a2 2 0 0 1-2 2h-2"></path><path d="m9 15 3-3 3 3"></path><path d="M12 12v9"></path></symbol><symbol id="i-atalhos" viewBox="0 0 24 24"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></symbol><symbol id="i-problemas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></symbol></svg>
+<details class="idxm"><summary>Índice</summary><div><a href="#comecar"><svg class="ic" aria-hidden="true"><use href="#i-comecar"/></svg>1. Instalar e criar a mesa</a><a href="#tela"><svg class="ic" aria-hidden="true"><use href="#i-tela"/></svg>2. Conhecer a tela</a><a href="#cenas"><svg class="ic" aria-hidden="true"><use href="#i-cenas"/></svg>3. Cenas e mapas</a><a href="#ferramentas"><svg class="ic" aria-hidden="true"><use href="#i-ferramentas"/></svg>4. Ferramentas de desenho</a><a href="#biblioteca"><svg class="ic" aria-hidden="true"><use href="#i-biblioteca"/></svg>5. Biblioteca</a><a href="#tokens"><svg class="ic" aria-hidden="true"><use href="#i-tokens"/></svg>6. Tokens</a><a href="#fichas"><svg class="ic" aria-hidden="true"><use href="#i-fichas"/></svg>7. Personagens e fichas</a><a href="#bestiario"><svg class="ic" aria-hidden="true"><use href="#i-bestiario"/></svg>8. Bestiário e encontros</a><a href="#dados"><svg class="ic" aria-hidden="true"><use href="#i-dados"/></svg>9. Dados, magias e itens</a><a href="#combate"><svg class="ic" aria-hidden="true"><use href="#i-combate"/></svg>10. Combate</a><a href="#masmorra"><svg class="ic" aria-hidden="true"><use href="#i-masmorra"/></svg>11. Masmorras, salas e armadilhas</a><a href="#vila"><svg class="ic" aria-hidden="true"><use href="#i-vila"/></svg>12. Vilas e cidades</a><a href="#3d"><svg class="ic" aria-hidden="true"><use href="#i-3d"/></svg>13. Visão 3D</a><a href="#luz"><svg class="ic" aria-hidden="true"><use href="#i-luz"/></svg>14. Luz, névoa, clima e relógio</a><a href="#som"><svg class="ic" aria-hidden="true"><use href="#i-som"/></svg>15. Som e trilha</a><a href="#tv"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg>16. A TV dos jogadores</a><a href="#roteiro"><svg class="ic" aria-hidden="true"><use href="#i-roteiro"/></svg>17. História, planejamento e painel do Mestre</a><a href="#diario"><svg class="ic" aria-hidden="true"><use href="#i-diario"/></svg>18. Diário do mundo</a><a href="#botoes"><svg class="ic" aria-hidden="true"><use href="#i-botoes"/></svg>19. Botões de atalho</a><a href="#celular"><svg class="ic" aria-hidden="true"><use href="#i-celular"/></svg>20. O celular como controle</a><a href="#backup"><svg class="ic" aria-hidden="true"><use href="#i-backup"/></svg>21. Backup e atualizações</a><a href="#atalhos"><svg class="ic" aria-hidden="true"><use href="#i-atalhos"/></svg>22. Atalhos de teclado</a><a href="#problemas"><svg class="ic" aria-hidden="true"><use href="#i-problemas"/></svg>23. Se algo der errado</a></div></details>
+<div class="layout">
+<aside class="idx"><b>Índice</b>
+  <a href="#comecar"><span>1</span><svg class="ic" aria-hidden="true"><use href="#i-comecar"/></svg>Instalar e criar a mesa</a>
+  <a href="#tela"><span>2</span><svg class="ic" aria-hidden="true"><use href="#i-tela"/></svg>Conhecer a tela</a>
+  <a href="#cenas"><span>3</span><svg class="ic" aria-hidden="true"><use href="#i-cenas"/></svg>Cenas e mapas</a>
+  <a href="#ferramentas"><span>4</span><svg class="ic" aria-hidden="true"><use href="#i-ferramentas"/></svg>Ferramentas de desenho</a>
+  <a href="#biblioteca"><span>5</span><svg class="ic" aria-hidden="true"><use href="#i-biblioteca"/></svg>Biblioteca</a>
+  <a href="#tokens"><span>6</span><svg class="ic" aria-hidden="true"><use href="#i-tokens"/></svg>Tokens</a>
+  <a href="#fichas"><span>7</span><svg class="ic" aria-hidden="true"><use href="#i-fichas"/></svg>Personagens e fichas</a>
+  <a href="#bestiario"><span>8</span><svg class="ic" aria-hidden="true"><use href="#i-bestiario"/></svg>Bestiário e encontros</a>
+  <a href="#dados"><span>9</span><svg class="ic" aria-hidden="true"><use href="#i-dados"/></svg>Dados, magias e itens</a>
+  <a href="#combate"><span>10</span><svg class="ic" aria-hidden="true"><use href="#i-combate"/></svg>Combate</a>
+  <a href="#masmorra"><span>11</span><svg class="ic" aria-hidden="true"><use href="#i-masmorra"/></svg>Masmorras, salas e armadilhas</a>
+  <a href="#vila"><span>12</span><svg class="ic" aria-hidden="true"><use href="#i-vila"/></svg>Vilas e cidades</a>
+  <a href="#3d"><span>13</span><svg class="ic" aria-hidden="true"><use href="#i-3d"/></svg>Visão 3D</a>
+  <a href="#luz"><span>14</span><svg class="ic" aria-hidden="true"><use href="#i-luz"/></svg>Luz, névoa, clima e relógio</a>
+  <a href="#som"><span>15</span><svg class="ic" aria-hidden="true"><use href="#i-som"/></svg>Som e trilha</a>
+  <a href="#tv"><span>16</span><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg>A TV dos jogadores</a>
+  <a href="#roteiro"><span>17</span><svg class="ic" aria-hidden="true"><use href="#i-roteiro"/></svg>História e planejamento</a>
+  <a href="#diario"><span>18</span><svg class="ic" aria-hidden="true"><use href="#i-diario"/></svg>Diário do mundo</a>
+  <a href="#botoes"><span>19</span><svg class="ic" aria-hidden="true"><use href="#i-botoes"/></svg>Botões de atalho</a>
+  <a href="#celular"><span>20</span><svg class="ic" aria-hidden="true"><use href="#i-celular"/></svg>O celular como controle</a>
+  <a href="#backup"><span>21</span><svg class="ic" aria-hidden="true"><use href="#i-backup"/></svg>Backup e atualizações</a>
+  <a href="#atalhos"><span>22</span><svg class="ic" aria-hidden="true"><use href="#i-atalhos"/></svg>Atalhos de teclado</a>
+  <a href="#problemas"><span>23</span><svg class="ic" aria-hidden="true"><use href="#i-problemas"/></svg>Se algo der errado</a>
+</aside>
+<main>
+<section class="s" id="comecar"><div class="wrap">
+  <div class="head"><div class="num">1</div><div><h2>Instalar e criar a mesa</h2><p>O programa fica no computador ligado à TV. Tudo roda nele: depois de instalado, a sessão funciona sem internet.</p></div></div>
+
+  <h3>Do que você precisa</h3>
+  <ul class="pts"><li><b>Um computador com Windows</b>, onde a Távola fica instalada e as campanhas ficam guardadas.</li><li><b>Uma TV ou projetor</b> ligado nele como segundo monitor. É a tela dos jogadores.</li><li><b>Um celular Android</b> no mesmo Wi-Fi, se quiser conduzir longe do computador. É opcional.</li><li><b>Caixa de som</b> no computador: é dele que saem as músicas e os efeitos.</li></ul>
+  <div class="tip ">Só o Mestre usa o programa. Os jogadores olham a TV e rolam os próprios dados na mesa, se quiserem.</div>
+  <h3>Primeira abertura</h3>
+  <figure class="shot"><img src="img/boas-vindas.webp" width="1280" height="1017" alt="Card de boas-vindas explicando o computador, a TV e o celular" loading="lazy"><figcaption>Boas-vindas</figcaption></figure>
+  <p>Na primeira vez, sem nenhuma mesa, a Távola abre um card de boas-vindas. Ele aparece uma vez só, e <b>Pular</b> fecha em qualquer página.</p>
+  <ol class="steps"><li><i>1</i><div>O que fazem o computador, a TV e o celular.</div></li><li><i>2</i><div><b>Baixar tokens</b>: miniaturas grátis da Forgotten Adventures, opcionais. Pode seguir enquanto o arquivo baixa.</div></li><li><i>3</i><div>Por onde começar: o <b>passeio guiado</b>, a <b>sua mesa</b> ou uma <b>história pronta</b>.</div></li></ol>
+  <p>Para rever: menu <b>⋯ → Rever as boas-vindas</b>, no alto da tela inicial.</p>
+  <h3>Primeira mesa</h3>
+  <div class="grid2">
+  <figure class="shot"><div class="pw"><img src="img/criar-mesa.webp" width="1600" height="1000" alt="Janela Nova mesa no primeiro passo" loading="lazy"></div><figcaption>Nova mesa</figcaption></figure>
+  <ol class="steps"><li><i>1</i><div>Clique em <b>Nova mesa</b> e escreva o <b>Nome da campanha</b> e o seu nome de Mestre.</div></li><li><i>2</i><div>Se quiser, crie uma <b>senha do Mestre</b> (4 caracteres ou mais). Ela é opcional e só é pedida a outros aparelhos, como o celular. Sem senha, qualquer aparelho no mesmo Wi-Fi que abrir a Távola controla a mesa.</div></li><li><i>3</i><div>Escolha as <b>regras de D&amp;D</b> (<a href="#regras-2024">2014 ou 2024</a>) e o <b>estilo</b>: medieval, steampunk, moderno ou cyberpunk.</div></li><li><i>4</i><div>Escolha como começar: um <b>mapa pronto</b> (taverna, cripta, floresta, caverna ou vila), <b>em branco</b> ou uma <b>imagem</b> sua. Mapas que você salvou aparecem aqui também.</div></li><li><i>5</i><div>Clique em <b>Criar e abrir a mesa</b>.</div></li></ol></div>
+  <h3>Mesa de exemplo e passeio guiado</h3>
+  <figure class="shot"><img src="img/passeio.webp" width="1280" height="680" alt="Passeio guiado mostrando o planejamento da aventura de exemplo" loading="lazy"><figcaption>Passeio guiado</figcaption></figure>
+  <p>Primeira vez aqui? Na tela inicial, clique em <b>Passeio guiado (mesa de exemplo)</b>. A Távola monta sozinha a aventura <b>O Sino de Pedrafunda</b>: três cenas, quatro heróis de nível 3, monstros, planejamento, pistas, diário e mapa-múndi.</p>
+  <ul class="pts"><li><b>Essencial</b> tem 16 passos e leva uns 5 minutos. <b>Completo</b> tem 45 e passa por todas as abas.</li><li>Cada cartão ilumina uma parte da tela e pede uma ação de verdade, como mover um herói ou começar um combate. Quando você faz, ele marca <b>Isso mesmo!</b>. Dá para pular.</li><li>O nome do capítulo, no alto do cartão, leva direto para outro assunto. Se você fechar o programa, o passeio continua do mesmo passo.</li><li><b>Para refazer:</b> botão <b>Refazer o passeio guiado</b> na tela inicial ou no menu ⋯. De outra mesa, <b>⋯ → Passeio guiado</b> abre a de exemplo.</li><li><b>Zerar a mesa de exemplo</b>, na janela de abertura, volta tudo ao começo. Apaga o que você mudou nela; as outras mesas não são tocadas.</li></ul>
+  <h3>Tela inicial</h3>
+  <figure class="shot"><img src="img/tela-inicial.webp" width="1600" height="1000" alt="Tela inicial com a última mesa em destaque e as outras embaixo" loading="lazy"><figcaption>Tela inicial</figcaption></figure>
+  <p>A Távola sempre abre aqui, com a última mesa em destaque: <b>Abrir a mesa</b> continua de onde parou. As outras ficam embaixo. Passe o mouse para ver cada uma e clique para entrar; neste computador, nunca pede senha. A imagem de cada mesa é feita sozinha com a última cena aberta, no mapa ou em 3D. Para usar a sua, passe o mouse na mesa e clique em <b>Trocar a capa</b>; o botão ao lado devolve a automática. Dentro da mesa, o mesmo fica em <b>Ajustes da mesa → Capa da mesa</b>. A lixeira, que também aparece ao passar o mouse, apaga a mesa. De 1 a 27 de dezembro a tela ganha neve e pisca-pisca; de 28 de dezembro a 3 de janeiro, fogos. O botão com o floco de neve ou o confete, no alto, liga e desliga os enfeites. Para trocar ou tirar a senha, abra <b>Ajustes da mesa</b>, a engrenagem no pé da barra de abas.</p>
+  <h3>Histórias prontas</h3>
+  <figure class="shot"><img src="img/historias.webp" width="1280" height="720" alt="Aba Histórias com filtros e a história O Sino de Pedrafunda" loading="lazy"><figcaption>Aba Histórias</figcaption></figure>
+  <p>No alto da tela inicial, a aba <b>Histórias</b> guarda one-shots e campanhas já montadas: mapas, monstros, planejamento, pistas e falas. Você escolhe, abre e mestra. Este ambiente ainda está em desenvolvimento.</p>
+  <div class="grid2">
+  <figure class="shot"><img src="img/historia-pagina.webp" width="1280" height="720" alt="Página da história com resumo, nome da mesa e botão Mestrar esta história" loading="lazy"><figcaption>Página da história</figcaption></figure>
+  <ol class="steps"><li><i>1</i><div>Filtre por <b>estilo</b>, <b>nível</b>, <b>jogadores</b> ou <b>duração</b>, ou busque pelo nome.</div></li><li><i>2</i><div>Clique na história para ler o resumo e ver o que vem dentro. O <b>Segredo do Mestre</b> fica fechado: ele conta a trama.</div></li><li><i>3</i><div>Escreva o nome da mesa e clique em <b>Mestrar esta história</b>. Na primeira vez ela é baixada; depois, abre sem internet.</div></li><li><i>4</i><div>A mesa abre no Mundo, na <a href="#roteiro">História</a>. Leia a trama, feche e siga pelo <b>Planejamento</b>.</div></li></ol></div>
+  <ul class="pts"><li>A mesa criada é sua: mude o que quiser. A história não muda, e dá para mestrar de novo com outro grupo.</li><li>Histórias novas aparecem sozinhas na aba. <b>Procurar novas</b> confere na hora.</li><li><b>Tirar do computador</b> apaga só o arquivo baixado. As mesas criadas com ele ficam.</li><li>A aba existe só no computador da mesa, não no celular.</li></ul>
+  <h3>Criar a sua história</h3>
+  <figure class="shot"><img src="img/historia-criar.webp" width="1280" height="720" alt="Janela Criar história conferindo a mesa e pedindo capa, título e autoria" loading="lazy"><figcaption>Criar história</figcaption></figure>
+  <ol class="steps"><li><i>1</i><div>Em <b>Histórias → Criar história</b>, escolha uma mesa sua. A Távola confere o que vai junto e avisa o que falta. A mesa continua como está.</div></li><li><i>2</i><div>Preencha capa, título, autoria e resumo. O segredo, os temas pesados e os créditos ajudam quem for mestrar.</div></li><li><i>3</i><div>Clique em <b>Criar história</b>. Ela aparece em <b>Suas histórias</b>.</div></li><li><i>4</i><div>Para mandar a alguém, use <b>Salvar em arquivo</b>. A outra pessoa abre o arquivo <code>.historia</code> em <b>Abrir arquivo</b>.</div></li></ol>
+  <ul class="pts"><li><b>Voltar ao começo</b> esconde as pistas, zera os relógios, fecha a névoa e enche a vida de todos.</li><li>Nomes de quem jogou, conversa, dados rolados, combate e anotações pessoais nunca vão junto.</li><li>Tokens da Forgotten Adventures são trocados pela arte da Távola: a licença deles não permite distribuir.</li><li>O limite é de 200 MB por história.</li><li>Quer ver a sua no catálogo de todos? Use <b>Quero publicar</b> e deixe um contato. Só entra criação própria, sem texto nem arte de aventura oficial.</li></ul>
+  <h3>Mostrar na TV</h3>
+  <ol class="steps"><li><i>1</i><div>Ligue a TV no computador e, no Windows, use o modo <b>Estender</b> (tecla Windows + P).</div></li><li><i>2</i><div>Na barra de baixo do mapa, clique no botão da TV e em <b>Abrir a tela (TV)</b>. Com dois monitores, ela já abre em tela cheia no segundo.</div></li><li><i>3</i><div>Pronto. O que você esconde no seu mapa não aparece lá.</div></li></ol>
+  <h3>Voltar, restaurar e apagar</h3>
+  <ul class="pts"><li>A tela inicial lista as suas mesas. Clique em uma para continuar de onde parou.</li><li>O menu <b>⋯</b>, no alto, tem <b>Restaurar backup</b>, <b>Rever as boas-vindas</b>, <b>Atualizações</b> (no programa instalado) e <b>Ajuda</b>.</li><li><b>Restaurar backup</b> abre um arquivo <code>.vttcampaign</code> (veja <a href="#backup">Backup</a>).</li><li>Apagar uma mesa pede a senha do Mestre e não tem volta: exporte um backup antes.</li></ul>
+</div></section>
+<section class="s" id="tela"><div class="wrap">
+  <div class="head"><div class="num">2</div><div><h2>Conhecer a tela</h2><p>Ferramentas à esquerda, mapa no meio, painéis à direita. Pare o mouse em qualquer botão para ver o que ele faz.</p></div></div>
+
+  <figure class="shot"><div class="pw"><img src="img/mesa.webp" width="1600" height="1000" alt="Mesa do Mestre com a taverna, a barra de ferramentas e o painel de tokens" loading="lazy"><span class="pin" style="left:6%;top:32%">1</span><span class="pin" style="left:36%;top:45%">2</span><span class="pin" style="left:70%;top:42%">3</span><span class="pin" style="left:97.5%;top:60%">4</span><span class="pin" style="left:89.5%;top:3%">5</span><span class="pin" style="left:45.5%;top:95%">6</span></div><figcaption>A mesa do Mestre</figcaption></figure>
+  <ol class="steps"><li><i>1</i><div><b>Ferramentas.</b> Mover, mãozinha e régua ficam sempre à vista. Os botões com um cantinho dourado são grupos: Áreas de efeito, Construir, Vila e Névoa. Clique no grupo e escolha na fila que abre ao lado. Embaixo ficam o ímã, desfazer e refazer.</div></li><li><i>2</i><div><b>Mapa.</b> Roda do mouse dá zoom; arrastar o fundo anda pelo mapa. O nome da cena, no topo, troca de cena.</div></li><li><i>3</i><div><b>Abas.</b> Cada ícone abre um painel. A lista completa está logo abaixo.</div></li><li><i>4</i><div><b>Painel aberto.</b> Arraste a borda para mudar a largura; duplo clique na borda restaura. <kbd>P</kbd> esconde e mostra.</div></li><li><i>5</i><div><b>Topo.</b> Diário do mundo (livro), esconder o painel e o menu ⋯.</div></li><li><i>6</i><div><b>TV e zoom.</b> O primeiro botão abre o painel da TV; o segundo deixa a TV preta na hora. Depois vêm o zoom, enquadrar a cena e o cubo da visão 3D.</div></li></ol>
+  <h3>As abas</h3>
+  <p>São dez, em três grupos separados por uma linha: conduzir a sessão, montar o clima da cena e preparar. A engrenagem, no pé da barra, guarda os ajustes. Algumas abas têm divisões no alto do painel, e cada uma reabre onde você parou.</p>
+  <div class="tb"><table><thead><tr><th>Aba</th><th>Para que serve</th></tr></thead><tbody><tr><td>Mestre</td><td>Planejamento, palco (o que a TV conta), ideias, notas e segredos</td></tr><tr><td>Combate</td><td>Iniciativa, turnos, dano e cura</td></tr><tr><td>Personagens</td><td><b>Fichas</b>, <b>Grupo</b> (vida de todos e descanso) e <b>Na cena</b> (tokens e o painel do escolhido)</td></tr><tr><td>Dados</td><td><b>Rolagens e notas</b> e <b>Resumo da sessão</b></td></tr><tr><td>Cenas</td><td><b>Todas</b> (criar, abrir e organizar mapas) e <b>Esta cena</b> (nome, fundo, tamanho, grade, medidas e andar)</td></tr><tr><td>Som</td><td>Ambientações, músicas, efeitos e mixer</td></tr><tr><td>Clima</td><td>Chuva, hora do dia, escuridão, névoa, visão e relógio do jogo</td></tr><tr><td>Livro</td><td><b>Bestiário</b> (333 criaturas, encontros e monstros seus) e <b>Magias e itens</b></td></tr><tr><td>Biblioteca</td><td>Pisos, móveis, objetos e tokens para pôr no mapa</td></tr><tr><td>Atalhos</td><td>Botões que fazem várias coisas de uma vez e a troca de teclas</td></tr><tr><td>Ajustes da mesa (engrenagem)</td><td>Celular, senha, estilo, backup e regras da mesa</td></tr></tbody></table></div>
+  <h3>Buscar em tudo</h3>
+  <div class="grid2 mt">
+  <figure class="shot "><img src="img/busca.webp" width="718" height="785" alt="Busca pela palavra fogo, com criaturas, magias e itens" loading="lazy"><figcaption>Busca geral</figcaption></figure>
+  <ul class="pts"><li><kbd>Ctrl+K</kbd> ou a lupa no alto abre a busca de qualquer lugar da mesa.</li><li>Ela acha cenas, fichas, tokens do mapa, criaturas, magias, itens, notas do mundo, atalhos, objetos da biblioteca e comandos do programa.</li><li>Não precisa de acento. Magias e itens também aparecem pelo nome em inglês.</li><li><kbd>Enter</kbd> abre. Em criaturas e fichas, <kbd>Shift+Enter</kbd> já põe no mapa.</li></ul></div>
+  <h3>Deixar a tela do seu jeito</h3>
+  <div class="side" style="--s:320px"><div class="stack">
+  <ul class="pts"><li><b>Editar abas</b> (menu ⋯): arraste ou use as setas para mudar a ordem; o olho esconde a aba. <b>Nome embaixo dos ícones</b> mostra ou tira os nomes da barra. Nada dentro dela é apagado, e <b>Restaurar padrão</b> volta tudo.</li><li><b>Atualizações</b> (menu ⋯, só no programa instalado): versão atual, novidades e botão para procurar agora.</li><li><b>Atalhos e ajuda</b> (<kbd>?</kbd>): teclas em uso e este guia, com um QR para abri-lo no celular.</li><li><b>Passeio guiado</b>: abre a mesa de exemplo e mostra o programa passo a passo.</li><li><b>Sair da mesa</b> volta à tela inicial. Tudo já está salvo: não existe botão de salvar a mesa.</li></ul></div><div>
+  <figure class="shot "><img src="img/menu-mais.webp" width="430" height="304" alt="Menu ⋯ com Editar abas, Disposição da tela, Feedback, Passeio guiado, Atalhos e ajuda e Sair da mesa" loading="lazy"><figcaption>Menu ⋯</figcaption></figure>
+  <figure class="shot mt"><img src="img/editar-abas.webp" width="600" height="925" alt="Janela Editar abas com setas e olho em cada aba" loading="lazy"><figcaption>Editar abas</figcaption></figure></div></div>
+  <h3>Escolher a disposição da tela</h3>
+  <ul class="pts"><li>O botão <b>Disposição da tela</b>, na barra de cima, troca a arrumação toda: <b>Original</b>, <b>Escudo do Mestre</b>, <b>Mapa livre</b> ou <b>Mesa de controle</b>. A escolha fica guardada neste computador. A TV e o celular não mudam.</li><li>Fora da original, a aba clicada abre o painel por cima e clicar de novo (ou <kbd>P</kbd>) fecha.</li><li><b>Dados rápidos:</b> escolha <b>Na TV</b> ou <b>Só para mim</b> e clique no dado.</li><li><b>Teclas:</b> cada botão faz uma coisa: abrir uma cena, trocar o som, mostrar uma loja, rolar um dado. <b>Editar teclas</b> tira, põe e muda a ordem; cada mesa tem as suas.</li><li>O passeio guiado usa sempre a tela original e devolve a sua no fim.</li></ul>
+  <div class="grid2 mt" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+  <figure class="shot "><img src="img/disp-escudo.webp" width="1200" height="675" alt="Escudo do Mestre: mapa em cima, planejamento, grupo, som e dados embaixo" loading="lazy"><figcaption>Escudo do Mestre</figcaption></figure>
+  <figure class="shot "><img src="img/disp-livre.webp" width="1200" height="675" alt="Mapa livre: mapa na tela toda, abas numa barra embaixo e painel à direita" loading="lazy"><figcaption>Mapa livre</figcaption></figure>
+  <figure class="shot "><img src="img/disp-controle.webp" width="1200" height="675" alt="Mesa de controle: planejamento, mapa, TV ao vivo, cenas e teclas" loading="lazy"><figcaption>Mesa de controle</figcaption></figure>
+  <figure class="shot "><img src="img/disp-montar.webp" width="1200" height="675" alt="Montando uma disposição, com as arrumações prontas abertas" loading="lazy"><figcaption>Montar a sua</figcaption></figure></div>
+  <h3>Montar a sua, com widgets</h3>
+  <ol class="steps"><li><i>1</i><div>Em <b>Disposição da tela</b>, clique em <b>Montar do zero</b>. Para partir de uma das prontas, use <b>Personalizar</b>.</div></li><li><i>2</i><div>Marque o que você quer na tela ou comece por uma das ideias, como <b>Combate</b>. Qualquer aba também pode ficar sempre aberta, inteira.</div></li><li><i>3</i><div>Escolha <b>Onde ficam</b>: o desenho mostra o resultado. <b>Usar assim</b> salva na hora; <b>Ajustar na tela</b> abre a montagem.</div></li><li><i>4</i><div>Na montagem, arraste a peça pela etiqueta e puxe qualquer lado ou canto para mudar o tamanho. As setinhas da etiqueta (ou dois cliques) enchem o espaço livre em volta.</div></li><li><i>5</i><div><b>Pôr widget</b> traz mais peças: arraste da lista para o lugar. <b>Arrumar</b> reorganiza tudo de uma vez, e <kbd>Ctrl+Z</kbd> desfaz.</div></li><li><i>6</i><div>Escolha as cores e o espaço entre as peças, dê um nome e clique em <b>Salvar</b>. <b>Cancelar</b> deixa como estava.</div></li></ol>
+  <figure class="shot mt"><img src="img/disp-criar.webp" width="1200" height="638" alt="Montar do zero: peças para marcar à esquerda e as arrumações desenhadas à direita" loading="lazy"><figcaption>Montar do zero</figcaption></figure>
+  <p>No teclado, as setas movem a peça escolhida, <kbd>Shift</kbd> e setas mudam o tamanho e <kbd>Delete</kbd> tira. Cabem 12 disposições suas. Para trocar por uma tecla, ligue uma em <b>Atalhos → Teclado → Próxima disposição da tela</b>.</p>
+  <h3>Abas, recolher e levar para outro computador</h3>
+  <ul class="pts"><li><b>Juntar em abas:</b> na montagem, solte a etiqueta de uma peça sobre a de outra, ou use o botão de camadas da etiqueta. O mesmo botão separa.</li><li><b>Trocar de cena:</b> de cada construção aparece só o térreo. O porão e os outros andares entram na lista enquanto você está dentro dela. A aba <b>Cenas</b> mostra todas, sempre.</li><li><b>Recolher:</b> a setinha no canto da peça deixa só o título, e a vizinha ou o mapa ocupa o espaço quando dá. Vale também nas prontas. Para recolher tudo por uma tecla, ligue <b>Recolher ou abrir as peças da tela</b> em <b>Atalhos → Teclado</b>.</li><li><b>Tempo de sessão:</b> clique em <b>Começar</b> e em <b>Pausa</b>. Ele soma só o tempo jogado e lembra da pausa no intervalo que você escolher. Fechar o programa conta como pausa.</li><li><b>Regras rápidas:</b> condições, dificuldades, cobertura, combate e descanso de D&amp;D 5e, com busca. Com um token selecionado, os estados dele aparecem primeiro.</li><li><b>Outro computador:</b> suas disposições vão no backup da mesa. Num computador novo elas aparecem sozinhas ao abrir a mesa; se ele já tiver as dele, <b>Disposição da tela</b> mostra o botão <b>Trazer para este computador</b>.</li><li><b>Em arquivo:</b> a seta para baixo no cartão salva uma disposição; <b>Abrir arquivo</b> traz de volta, em qualquer mesa. O arquivo não leva as suas teclas, porque elas são de cada mesa.</li></ul>
+  <div class="grid2 mt" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+  <figure class="shot "><img src="img/disp-abas.webp" width="1200" height="675" alt="Disposição com Planejamento e Notas em abas, Regras rápidas e Tempo de sessão" loading="lazy"><figcaption>Peças em abas, regras e tempo</figcaption></figure>
+  <figure class="shot "><img src="img/disp-recolhida.webp" width="1200" height="675" alt="A mesma tela com Som ambiente e Tempo de sessão recolhidos" loading="lazy"><figcaption>Duas peças recolhidas</figcaption></figure></div>
+  <h3>Preparar e Jogar</h3>
+  <div class="side" style="--s:560px"><div class="stack">
+  <ul class="pts"><li>Os botões <b>Preparar</b> e <b>Jogar</b>, na barra de cima, trocam as abas. <b>Jogar</b> tira Livro, Biblioteca e Atalhos da barra.</li><li>Para escolher quais ficam em cada modo, entre no modo e use <b>⋯ → Editar abas</b>.</li><li><b>Prévia da TV:</b> o botão ao lado do da TV, embaixo do mapa, abre uma miniatura ao vivo do que os jogadores veem. O quadrado para tudo e volta ao mapa. Com a TV em 3D, a prévia mostra o mapa de cima e avisa.</li></ul></div><div>
+  <figure class="shot "><img src="img/modo-jogar.webp" width="1200" height="750" alt="Modo Jogar com seis abas e a prévia da TV" loading="lazy"><figcaption>Modo Jogar, com a prévia da TV</figcaption></figure></div></div>
+  <h3 id="regras-2024">Regras de D&amp;D: 2014 ou 2024</h3>
+  <figure class="shot"><img src="img/regras-2024.webp" width="1280" height="720" alt="Regras de 2014 e de 2024 nos Ajustes da mesa" loading="lazy"><figcaption>Ajustes da mesa → Regras de D&amp;D</figcaption></figure>
+  <ul class="pts"><li>Cada mesa tem a sua edição. Escolha ao criar a mesa ou em <b>Ajustes da mesa → Regras de D&amp;D</b>. As mesas que já existiam ficam em 2014.</li><li>A troca vale na hora para o Livro, o Bestiário, as regras rápidas e a conta dos encontros.</li><li>Tokens e fichas que já existem ficam como estão.</li><li>As histórias prontas e a mesa de exemplo foram feitas com as regras de 2014.</li></ul>
+  <h3>A cara de cada estilo</h3>
+  <div class="side" style="--s:560px"><div class="stack">
+  <ul class="pts"><li>Os painéis e a TV mudam de cor, moldura e letra com o estilo da mesa: medieval, steampunk, cyberpunk ou moderno.</li><li>Troque o estilo em <b>Ajustes da mesa → Estilo da mesa</b>. Ele também escolhe o que a biblioteca, os sons e as vilas mostram primeiro.</li><li>Quer o estilo sem mudar o visual? Desmarque <b>Painéis e TV com a cara do estilo</b>.</li></ul></div><div>
+  <figure class="shot "><img src="img/estilos-tv.webp" width="1200" height="688" alt="O quadro de pistas em medieval, steampunk, cyberpunk e moderno" loading="lazy"><figcaption>O quadro de pistas nos quatro estilos</figcaption></figure></div></div>
+</div></section>
+<section class="s" id="cenas"><div class="wrap">
+  <div class="head"><div class="num">3</div><div><h2>Cenas e mapas</h2><p>Cada lugar da aventura é uma cena, com mapa, tokens, luz e névoa próprios. Abrir uma cena troca também o que a TV mostra.</p></div></div>
+
+  <h3>Criar uma cena</h3>
+  <div class="grid2">
+  <figure class="shot "><img src="img/nova-cena.webp" width="1000" height="925" alt="Janela Nova cena com os mapas prontos" loading="lazy"><figcaption>Cenas → Nova cena</figcaption></figure>
+  <ul class="pts"><li><b>Mapa pronto:</b> Taverna do Javali Dourado, Cripta Esquecida, Clareira na Floresta, Caverna Vulcânica e Praça da Vila, já com objetos e tokens. Embaixo aparecem os seus mapas salvos.</li><li><b>Imagem:</b> PNG, JPG, WEBP, vídeo ou um mapa do Dungeondraft (<code>.dd2vtt</code>), que já entra com paredes, portas e luzes.</li><li><b>Masmorra:</b> sorteia uma masmorra inteira (<a href="#masmorra">capítulo 11</a>).</li><li><b>Vila:</b> sorteia de um vilarejo a uma capital, em 4 estilos (<a href="#vila">capítulo 12</a>).</li><li><b>Em branco:</b> pequena, média ou grande, para desenhar do zero.</li></ul></div>
+  <div class="tip ">Também dá para arrastar uma imagem do computador direto para o mapa.</div>
+  <h3>Organizar</h3>
+  <div class="side" style="--s:320px"><div class="stack">
+  <ul class="pts"><li>Clique na cena para abrir. A etiqueta <b>NA TELA</b> marca a que está na TV.</li><li>O botão <b>⋯</b> da cena mostra as ações: abrir, <b>Mover para pasta</b>, <b>Duplicar</b>, <b>Salvar em "Meus mapas"</b> e <b>Apagar</b>.</li><li>O botão ao lado de Nova cena cria uma pasta. Arraste cenas para dentro dela. Com muitas cenas, aparece a busca.</li><li>Apagar uma pasta não apaga as cenas: elas sobem um nível.</li><li><b>Meus mapas</b> guarda o mapa para usar em qualquer campanha deste computador.</li><li>Vilas geradas ganham uma pasta própria, e os interiores entram nela sozinhos.</li></ul></div><div>
+  <figure class="shot cut"><img src="img/p-cenas.webp" width="518" height="950" alt="Aba Cenas com a lista de cenas" loading="lazy"><figcaption>Aba Cenas</figcaption></figure></div></div>
+  <h3>Configurar a cena e acertar a grade</h3>
+  <div class="side" style="--s:320px"><div class="stack">
+  <ol class="steps"><li><i>1</i><div>Abra <b>Cenas → Esta cena</b> e envie a imagem ou o vídeo em <b>Fundo</b>.</div></li><li><i>2</i><div>Em <b>Grade</b>, escolha Quadrada, um dos dois tipos de hexágono ou Nenhuma.</div></li><li><i>3</i><div>Se a imagem já tem quadrados desenhados, use <b>Detectar sozinho</b>. Se ele errar, <b>Calibrar à mão</b>: arraste uma caixa sobre vários quadrados do mapa e diga quantos ela cobre. Quanto mais quadrados, mais exato.</div></li><li><i>4</i><div>Sem quadrados na imagem? Diga quantos ela deve ter de largura.</div></li><li><i>5</i><div>Ajuste fino: <b>Tamanho exato</b>, <b>Deslocamento X</b> e <b>Y</b>, <b>Opacidade das linhas</b> e cor.</div></li><li><i>6</i><div>Em <b>Medidas</b>, diga quanto vale 1 célula e a unidade. O padrão é 1,5 m.</div></li><li><i>7</i><div><b>Encaixar tokens na grade</b> vale para a cena. O ímã da barra de ferramentas desliga o encaixe só na hora.</div></li></ol>
+  <p><b>Exportar mapa em PDF</b>, em <b>Esta cena</b>, imprime o mapa com ou sem grade, tokens e névoa. Em <b>Miniaturas (2,5 cm)</b>, cada quadrado sai com 1 polegada: imprima em tamanho real, corte as beiradas e cole as folhas.</p></div><div>
+  <figure class="shot "><img src="img/p-config-cena.webp" width="518" height="950" alt="Cenas, Esta cena, com fundo, tamanho e grade" loading="lazy"><figcaption>Cenas → Esta cena</figcaption></figure></div></div>
+  <h3>Andares</h3>
+  <ul class="pts"><li>O botão <b>Andares</b>, no canto do mapa, cria andar acima ou porão e troca entre eles.</li><li><kbd>PageUp</kbd> e <kbd>PageDown</kbd> sobem e descem nas cenas com andares. Nas outras, voltam e avançam o planejamento.</li><li>Para levar alguém junto: botão direito no token → <b>Mais</b> → <b>Levar para</b> o andar.</li></ul>
+</div></section>
+<section class="s" id="ferramentas"><div class="wrap">
+  <div class="head"><div class="num">4</div><div><h2>Ferramentas de desenho</h2><p>Medir, marcar magia, construir salas e cobrir o mapa. Esc sempre volta para Selecionar.</p></div></div>
+
+  <h3>Medir e marcar</h3>
+  <div class="tb"><table><thead><tr><th>Ferramenta</th><th>Como usar</th></tr></thead><tbody><tr><td>Selecionar e mover <kbd>V</kbd></td><td>Clique, arraste, <kbd>Shift</kbd> + arrastar seleciona vários, <kbd>Shift</kbd> + clique soma</td></tr><tr><td>Mãozinha <kbd>H</kbd></td><td>Só arrasta a tela; não mexe em nada por engano</td></tr><tr><td>Régua <kbd>R</kbd></td><td>Arraste para medir. A medida aparece na TV</td></tr><tr><td>Áreas de efeito</td><td>Círculo, cone, linha ou quadrado, na cor que quiser. Arraste para o tamanho certo: a área fica no mapa até você remover</td></tr><tr><td>Sinalizar</td><td><kbd>Alt</kbd> + clique pisca um ponto no mapa, na TV também</td></tr></tbody></table></div>
+  <h3>Construir</h3>
+  <div class="trio3">
+  <figure class="shot "><img src="img/f-terreno.webp" width="462" height="700" alt="Pincel de terreno com os pisos" loading="lazy"><figcaption>Pincel de terreno</figcaption></figure>
+  <figure class="shot "><img src="img/f-paredes.webp" width="462" height="700" alt="Paredes com cinco estilos" loading="lazy"><figcaption>Paredes</figcaption></figure>
+  <figure class="shot "><img src="img/f-relevo.webp" width="462" height="700" alt="Ferramenta de relevo" loading="lazy"><figcaption>Relevo</figcaption></figure></div>
+  <div class="tb"><table><thead><tr><th>Ferramenta</th><th>O que faz</th></tr></thead><tbody><tr><td>Sala <kbd>G</kbd></td><td>Arraste de um canto ao outro: cria o piso e as quatro paredes</td></tr><tr><td>Pincel <kbd>B</kbd>, retângulo, balde <kbd>F</kbd>, borracha <kbd>E</kbd></td><td>33 pisos, de madeira a lava. O pincel tem 5 tamanhos; o balde preenche toda a área ligada</td></tr><tr><td>Paredes <kbd>W</kbd></td><td>Clique nos cantos; Enter, Esc ou duplo clique encerra. Pedra, tijolo, madeira, rocha ou invisível. Todas bloqueiam luz e visão</td></tr><tr><td>Porta <kbd>D</kbd></td><td>Arraste ao longo do vão. Duplo clique abre e fecha; botão direito tranca</td></tr><tr><td>Relevo</td><td>Subir, Descer, Nivelar e Alisar, em colina ou platô. Cada degrau vale 0,75 m. É visual: não muda movimento, distância nem visão</td></tr><tr><td>Limpar terreno da cena</td><td>Apaga todo o piso pintado, depois de confirmar</td></tr></tbody></table></div>
+  <h3>Névoa de guerra</h3>
+  <div class="side" style="--s:320px"><div class="stack">
+  <ul class="pts"><li>Ligue a <b>Névoa de guerra</b> na aba Clima. Para você o coberto fica mais escuro; na TV fica escondido.</li><li><b>Revelar</b> e <b>Esconder</b>, em pincel ou polígono, abrem e fecham pedaços.</li><li><b>Áreas prontas</b> <kbd>Z</kbd>: arraste para marcar uma sala antes do jogo. Na hora, um clique na etiqueta revela, e a névoa sai soprada na TV, também em 3D.</li><li><b>Detectar salas pelas paredes</b> marca todas as salas fechadas de uma vez.</li><li>Com a <b>Visão dos personagens</b> ligada, a névoa se abre sozinha conforme o grupo anda.</li></ul></div><div>
+  <figure class="shot "><img src="img/f-nevoa.webp" width="462" height="700" alt="Ferramenta de revelar névoa" loading="lazy"><figcaption>Revelar névoa</figcaption></figure></div></div>
+  <h3>Mexer no que já está no mapa</h3>
+  <ul class="pts"><li>Clique num objeto para abrir a barra dele: girar, trazer para frente, enviar para trás, duplicar, acender luz, virar armadilha, travar posição, ocultar e remover.</li><li><kbd>[</kbd> e <kbd>]</kbd> giram. <kbd>Ctrl</kbd> + <kbd>D</kbd> duplica. <kbd>Del</kbd> remove. <kbd>Ctrl</kbd> + <kbd>Z</kbd> desfaz e <kbd>Ctrl</kbd> + <kbd>Y</kbd> refaz.</li><li><b>Travar posição</b> evita arrastar o cenário sem querer.</li></ul>
+</div></section>
+<section class="s" id="biblioteca"><div class="wrap">
+  <div class="head"><div class="num">5</div><div><h2>Biblioteca</h2><p>Pisos, móveis, veículos, tesouros e tokens prontos, separados por estilo de jogo.</p></div></div>
+
+  <div class="side" style="--s:320px"><div class="stack">
+  <ol class="steps"><li><i>1</i><div>Escolha o <b>Estilo</b>: Todos, Medieval, Steampunk, Moderno ou Cyberpunk. A lista mostra só o que combina.</div></li><li><i>2</i><div><b>Usar como estilo padrão da mesa</b> faz a campanha já abrir naquele estilo.</div></li><li><i>3</i><div>Busque pelo nome ou abra uma categoria de cenário ou de tokens. <b>Recentes</b> guarda os últimos usados.</div></li><li><i>★</i><div>Passe o mouse num item e clique na <b>estrela</b>: ele fica fixo em <b>Favoritos</b>, no topo da aba, em qualquer mesa. Vale para objetos, tokens e as suas imagens.</div></li><li><i>4</i><div><b>Clique</b> no item e depois no mapa, quantas vezes quiser (Esc para). <b>Arraste</b> direto para o mapa, ou dê <b>duplo clique</b> para pôr no centro.</div></li><li><i>5</i><div><b>Meus uploads:</b> envie as suas imagens e use como objeto ou como token.</div></li></ol>
+  <div class="tip ">Tochas, braseiros, fogueiras e lareiras já vêm com luz acesa.</div></div><div>
+  <figure class="shot "><img src="img/p-biblioteca.webp" width="518" height="950" alt="Aba Biblioteca com estilos, categorias e itens" loading="lazy"><figcaption>Aba Biblioteca</figcaption></figure></div></div>
+  <figure class="shot mt" style="max-width:320px"><img src="img/favoritos.webp" width="632" height="576" alt="Itens favoritos no topo da Biblioteca" loading="lazy"><figcaption>Favoritos no topo</figcaption></figure>
+  <h3>Tokens da Forgotten Adventures</h3><p>São miniaturas vistas de cima, feitas pela <a href="https://www.forgotten-adventures.net" target="_blank" rel="noopener">Forgotten Adventures</a> e usadas com crédito. Elas não vêm com o programa: cada Mestre baixa o pacote grátis no site deles, uma vez por computador.</p>
+  <ol class="steps"><li><i>1</i><div>A oferta está nas boas-vindas; se você pulou, a primeira mesa aberta pergunta. Depois, o botão <b>Importar tokens FA (grátis)</b> fica na Biblioteca.</div></li><li><i>2</i><div>Ele abre o site. Procure <b>Free Tokens Library</b> e baixe a versão <b>WEBP</b>.</div></li><li><i>3</i><div>Deixe o arquivo em Downloads, sem descompactar. O programa acha, confere e instala sozinho. Se estiver em outro lugar, use <b>Escolher o zip</b>.</div></li><li><i>4</i><div>Surgem categorias novas (FA · Povo, Aventureiros, Inimigos e Animais), e os moradores das vilas passam a usar essas miniaturas.</div></li></ol>
+  <h3>Escolher os tokens da mesa</h3><p>Em <b>Tokens da mesa</b>, na Biblioteca ou nos <b>Ajustes da mesa</b>, escolha <b>Normais</b> (a arte da Távola) ou <b>Forgotten Adventures</b>.</p>
+  <ul class="pts"><li>A troca vale na hora no mapa, no 3D, na TV e no celular, também para os tokens que já estão nas cenas.</li><li>Só o desenho muda: nome, vida e posição ficam iguais, e dá para voltar quando quiser.</li><li>Cada mesa guarda a sua escolha. Com os normais, as categorias FA saem da Biblioteca.</li><li>As imagens que você enviou não mudam.</li></ul>
+</div></section>
+<section class="s" id="tokens"><div class="wrap">
+  <div class="head"><div class="num">6</div><div><h2>Tokens</h2><p>Heróis, monstros e figurantes no mapa. Clique abre o painel do token; botão direito abre a roda de ações.</p></div></div>
+
+  <div class="grid2">
+  <figure class="shot "><img src="img/token-menu.webp" width="650" height="550" alt="Roda de ações em volta de um token" loading="lazy"><figcaption>Botão direito no token</figcaption></figure>
+  <ul class="pts"><li><b>Vida:</b> −10, −5, −1, +1, +5 e +10. A roda fica aberta para vários toques.</li><li><b>Condição:</b> todas em volta do token. Um toque liga, outro desliga.</li><li><b>Luz:</b> tocha, lampião, vela ou apagar. A chama acaba sozinha pelo relógio do jogo.</li><li><b>Combate</b> põe na iniciativa; <b>Ocultar</b> tira da TV (para você fica transparente); <b>Efeito</b> solta fogo, gelo, raio e outros em cima dele, na TV.</li><li><b>Mais</b> abre a lista com <b>Duplicar</b>, <b>Levar para</b> outro andar e <b>Apagar</b>.</li><li>Com vários selecionados, clique com o botão direito em um deles: a roda vale para todos.</li><li>O botão do meio volta ou fecha. <kbd>Esc</kbd> também fecha.</li><li>No <b>mapa vazio</b>, o botão direito oferece Novo token aqui, Encontro surpresa aqui, sinalizar e os mesmos efeitos.</li></ul></div>
+  <h3>Criar</h3>
+  <ul class="pts"><li>Arraste da <b>Biblioteca</b>, do <b>Livro</b> ou da aba <b>Personagens</b> para o mapa.</li><li>Ou use <b>Novo token</b>, em Personagens → Na cena, e envie o retrato.</li></ul>
+  <h3>Painel do token</h3>
+  <div class="side" style="--s:320px"><div class="stack">
+  <ul class="pts"><li><b>Pontos de vida:</b> digite o valor e clique em Dano ou Cura. Os PV temporários são gastos primeiro.</li><li><b>Ficha vinculada:</b> liga o token a um personagem. A vida dos dois anda junta.</li><li><b>Condições:</b> 20 prontas (envenenado, caído, concentrando, morto...). Um clique liga, outro desliga, e o ícone aparece no token.</li><li><b>Aparência:</b> nome, retrato, cor e tamanho, de Miúdo a Imenso.</li><li><b>Luz:</b> tocha (4 células, 1 h), lampião (6 células, 6 h) ou vela (1 célula, 1 h). Você é avisado antes de apagar.</li><li><b>Visão no escuro:</b> automática pela raça da ficha, nenhuma, ou a distância que quiser.</li><li><b>Barra de vida:</b> quem vê, só deste token.</li><li><b>Gerar nome e história:</b> sorteia nome, jeito e segredo de um figurante. A história só você vê.</li></ul></div><div>
+  <figure class="shot "><img src="img/token-painel.webp" width="517" height="950" alt="Painel do token da Lyra com vida, ficha e condições" loading="lazy"><figcaption>Personagens → Na cena, com um token escolhido</figcaption></figure></div></div>
+  <h3>Vários de uma vez</h3>
+  <ul class="pts"><li>Selecione com <kbd>Shift</kbd> + arrastar. Em <b>Personagens → Na cena</b> aparece o <b>Dano rápido</b>, com <b>Dano / cura</b> e <b>Área com teste</b>.</li><li><b>Área com teste</b> resolve uma bola de fogo inteira: digite o dano (número ou dados, como 8d6), o atributo, a CD e se passar vale metade. O programa rola o teste de cada um pela ficha e aplica. Os dados aparecem no chat só para você.</li><li>Arrastar um dos selecionados move todos.</li></ul>
+</div></section>
+<section class="s" id="fichas"><div class="wrap">
+  <div class="head"><div class="num">7</div><div><h2>Personagens e fichas</h2><p>Escolha a classe e a ficha de D&amp;D 5e sai pronta, com magias, itens e ataques.</p></div></div>
+
+  <div class="side" style="--s:320px"><div class="stack">
+  <ol class="steps"><li><i>1</i><div>Na aba <b>Personagens</b>, clique em <b>Criar ficha</b>. O botão ao lado cria uma ficha em branco.</div></li><li><i>2</i><div>Escolha classe, raça e nível. O resto já vem escolhido; mude o que quiser e clique em <b>Criar ficha</b>.</div></li><li><i>3</i><div>Clique no retrato para enviar outra imagem.</div></li><li><i>4</i><div>Arraste o personagem para o mapa, ou use o alfinete (<b>Colocar token no mapa</b>). O token já nasce ligado à ficha.</div></li><li><i>5</i><div>O token já existia? Selecione-o e use <b>Vincular aos tokens selecionados</b>, na aba Configurar da ficha.</div></li></ol></div><div>
+  <figure class="shot cut"><img src="img/p-personagens.webp" width="518" height="950" alt="Aba Personagens com quatro heróis" loading="lazy"><figcaption>Aba Personagens</figcaption></figure></div></div>
+  <h3>Ficha pronta em um minuto</h3>
+  <figure class="shot mt"><img src="img/ficha-assistente.webp" width="1118" height="939" alt="Assistente de nova ficha, com a classe Mago escolhida" loading="lazy"><figcaption>Nova ficha</figcaption></figure>
+  <ul class="pts"><li><b>Surpreenda-me</b> sorteia classe, raça, antecedente e nome.</li><li><b>Atributos:</b> valores prontos, compra de pontos ou dados. Clique em dois atributos para trocar um pelo outro.</li><li><b>Perícias</b>, <b>Magias</b> e <b>Itens</b> vêm com as melhores opções da classe.</li><li><b>Pôr o token no mapa</b> já coloca o personagem na cena.</li><li>Ficha antiga: em Configurar, <b>Refazer com o assistente</b>. Notas, moedas, textos e ataques escritos à mão continuam.</li></ul>
+  <figure class="shot mt"><img src="img/ficha.webp" width="1325" height="950" alt="Ficha do Ícaro, aba Principal" loading="lazy"><figcaption>Ficha: aba Principal</figcaption></figure>
+  <h3>Ficha nas regras de 2024</h3>
+  <figure class="shot"><img src="img/ficha-2024.webp" width="1280" height="720" alt="Assistente de ficha com espécies e antecedente de 2024" loading="lazy"><figcaption>Nova ficha numa mesa de 2024</figcaption></figure>
+  <ul class="pts"><li>A raça vira <b>espécie</b>, e os pontos de atributo vêm do <b>antecedente</b>: +2 e +1, ou +1 em três.</li><li>O <b>talento de origem</b> já entra na ficha. O Humano escolhe mais um.</li><li>A <b>maestria</b> de cada arma aparece ao lado do ataque. A regra dela está no Livro e nas regras rápidas.</li><li>As magias preparadas seguem a tabela da classe. As da espécie, do talento e da subclasse não gastam vaga.</li><li>No nível 19, ao subir, você escolhe a <b>Dádiva Épica</b>.</li><li>Ficha de 2014: em <b>Configurar</b>, <b>Criar cópia nas regras de 2024</b> faz uma segunda ficha. A original não muda. Confira os atributos na cópia: eles são os mesmos da ficha antiga.</li></ul>
+  <h3>Rolar pela ficha</h3>
+  <ul class="pts"><li>Clique num atributo, resistência, perícia, na iniciativa ou no ataque: o dado rola e aparece nos Dados.</li><li><kbd>Shift</kbd> + clique rola com vantagem; <kbd>Ctrl</kbd> + clique, com desvantagem.</li><li>A bolinha ao lado da perícia marca proficiente e, com outro clique, especialista.</li></ul>
+  <div class="grid2 mt">
+  <figure class="shot "><img src="img/ficha-ataques.webp" width="1278" height="1010" alt="Ficha, aba Ataques e magias" loading="lazy"><figcaption>Aba Ataques e magias</figcaption></figure>
+  <ul class="pts"><li><b>Ataques:</b> cada arma equipada vira um ataque, com bônus e dano calculados (varinha dourada). Se você editar, ele fica como você deixou; a varinha volta ao automático.</li><li><b>Conjurar:</b> a chama ao lado da magia rola ataque, dano ou cura e gasta o espaço. Com mais de um círculo livre, escolha qual gastar.</li><li><b>Escolher</b> abre a lista de magias da classe; <b>Completar sozinho</b> preenche as que faltam.</li><li>O livro marca as magias preparadas do Mago.</li></ul></div>
+  <h3>Itens e armadura</h3>
+  <div class="grid2 mt">
+  <figure class="shot "><img src="img/ficha-itens.webp" width="1278" height="1010" alt="Ficha, aba Inventário" loading="lazy"><figcaption>Aba Inventário</figcaption></figure>
+  <ul class="pts"><li><b>Adicionar item</b> busca no livro. Com <b>Pagar com as moedas</b>, o preço sai do dinheiro da ficha, com troco.</li><li>Clique no ícone do item para equipar. CA e ataques mudam na hora.</li><li>Armas, armaduras e escudos aceitam bônus mágico de +1 a +3.</li><li>A ficha avisa quando falta proficiência, quando falta Força e quando o peso passa do limite.</li><li>Escreveu a CA à mão? Ela fica em <b>manual</b>; clique para voltar ao automático.</li></ul></div>
+  <h3>Subir de nível</h3>
+  <ul class="pts"><li>Clique na seta verde ao lado do nível. Ela pisca quando o XP já basta.</li><li>O painel mostra vida, espaços de magia e o que a classe ganha. A vida usa a média, ou role o dado.</li><li>Nos níveis de melhoria, os pontos de atributo já vêm sugeridos; clique para trocar.</li><li>As magias novas entram sozinhas.</li></ul>
+  <h3>Vida, descanso e morte</h3>
+  <ul class="pts"><li><b>Gastar dado</b> rola um dado de vida e cura (descanso curto). <b>Longo</b> recupera vida e espaços de magia. O Bruxo tem também o <b>Curto</b>, que devolve os espaços do pacto.</li><li>Com 0 PV, use <b>Testes contra a morte</b>. Curar quem está caído zera os testes.</li><li>Dano grande demais de uma vez conta como dano massivo, pela regra do D&amp;D.</li></ul>
+</div></section>
+<section class="s" id="bestiario"><div class="wrap">
+  <div class="head"><div class="num">8</div><div><h2>Bestiário e encontros</h2><p>333 criaturas nas regras de 2014 ou 341 nas de 2024, prontas para lutar, e um montador de encontros com a dificuldade certa.</p></div></div>
+
+  <div class="side" style="--s:320px"><div class="stack">
+  <ol class="steps"><li><i>1</i><div>Busque pelo nome (em português ou inglês) ou filtre por tipo e faixa de ND.</div></li><li><i>2</i><div>Arraste o monstro para o mapa, ou clique nele para ver a ficha.</div></li><li><i>3</i><div>Na ficha, clique em ataques, testes e dano para rolar. <b>Vantagem</b> e <b>Desvantagem</b> ficam em cima.</div></li><li><i>4</i><div><b>Colocar no mapa</b> põe a quantidade escolhida, com vida e tamanho certos, sem começar o combate. Se ele já estiver em andamento, a criatura entra na iniciativa. Para começar a luta junto, monte um <b>Encontro</b> e ligue <b>Adicionar à iniciativa</b> e <b>Iniciar o combate</b>.</div></li><li><i>5</i><div><b>Variante</b> copia o monstro para você mudar. <b>Novo</b> cria um do zero.</div></li></ol>
+  <div class="tip">Nas duas edições, nomes, traços, ações e magias estão em português. A busca também aceita o nome em inglês.</div></div><div>
+  <figure class="shot "><img src="img/p-bestiario.webp" width="518" height="950" alt="Livro, Bestiário, com busca, filtros e lista" loading="lazy"><figcaption>Livro → Bestiário</figcaption></figure></div></div>
+  <h3>Montar um encontro</h3>
+  <ol class="steps"><li><i>1</i><div>Na lista, clique no <b>+</b> de cada criatura.</div></li><li><i>2</i><div>Abra <b>Encontro</b> e confira o grupo: <b>Usar níveis das fichas</b> preenche sozinho.</div></li><li><i>3</i><div>O programa soma o XP ajustado e diz se está fácil, médio, difícil ou mortal. Nas regras de 2024, a dificuldade é baixa, moderada ou alta, pelo orçamento de XP do grupo.</div></li><li><i>4</i><div>Escolha se entram escondidos, com vida rolada e já na iniciativa.</div></li><li><i>5</i><div>Coloque no mapa agora, ou salve com um nome. Em <b>Salvos</b>, o botão <b>Lutar</b> põe tudo no mapa e começa.</div></li></ol>
+  <div class="tip "><b>Encontro surpresa:</b> <kbd>Shift</kbd> + <kbd>E</kbd> sorteia monstros do nível do grupo no meio da tela e já põe na iniciativa.</div>
+  <h3>Imagens dos monstros</h3><p>Tem um pacote de tokens? Em <b>Pasta</b> ou <b>Arquivos</b>, cada imagem vira o token do monstro de mesmo nome (<code>Goblin.png</code>, <code>Adult Red Dragon.webp</code>). Vale só para esta mesa.</p>
+</div></section>
+<section class="s" id="dados"><div class="wrap">
+  <div class="head"><div class="num">9</div><div><h2>Dados, anotações, magias e itens</h2><p>Rolagens com histórico e as regras de consulta rápida, sem sair da mesa.</p></div></div>
+
+  <div class="side" style="--s:320px"><div class="stack">
+  <h3>Rolar</h3>
+  <ul class="pts"><li>Clique nos dados para somar e em <b>Rolar</b>. <b>VANT</b> e <b>DESV</b> aparecem com o d20.</li><li><kbd>Shift</kbd> + clique num dado rola na hora. Botão direito tira um.</li><li>No resultado, <b>Aplicar</b>, <b>½</b>, <b>×2</b> e <b>Curar</b> valem para os tokens selecionados.</li><li>A lixeira limpa o histórico de todos, depois de confirmar.</li></ul>
+  <h3>Escrever</h3>
+  <div class="tb"><table><thead><tr><th>Digite</th><th>Resultado</th></tr></thead><tbody><tr><td><code>/r 2d6+3</code></td><td>Rola para todos</td></tr><tr><td><code>/gr 1d20+5</code></td><td>Rolagem secreta, só para o Mestre</td></tr><tr><td><code>4d6kh3</code></td><td>Fica com os 3 maiores (<code>kl</code>: os menores)</td></tr><tr><td><code>3d6!</code></td><td>Dado explosivo: 6 rola de novo</td></tr><tr><td><code>[[1d20+5]]</code></td><td>Rolagem no meio do texto</td></tr><tr><td><code>/me abre a porta</code></td><td>Ação em terceira pessoa</td></tr><tr><td><code>/gm lembrete</code></td><td>Anotação só do Mestre</td></tr></tbody></table></div></div><div>
+  <figure class="shot "><img src="img/p-dados.webp" width="518" height="950" alt="Aba Dados com rolagens e a bandeja de dados" loading="lazy"><figcaption>Aba Dados</figcaption></figure></div></div>
+  <h3>Livro: magias e itens</h3>
+  <div class="side" style="--s:320px"><div class="stack">
+  <ul class="pts"><li><b>Magias:</b> 319, com filtro por círculo e classe, em português.</li><li><b>Itens:</b> 239 itens mágicos. <b>Equipamento:</b> 237 armas, armaduras e utensílios.</li><li>Nas regras de 2024 são 339 magias, 243 itens mágicos e 182 equipamentos, com a maestria de cada arma.</li><li>A busca aceita nome em português ou inglês.</li><li>Nas magias e armas com dano, dá para rolar direto do texto.</li></ul></div><div>
+  <figure class="shot "><img src="img/p-magia.webp" width="518" height="950" alt="Livro com a magia Acalmar Emoções aberta" loading="lazy"><figcaption>Livro → Magias e itens</figcaption></figure></div></div>
+</div></section>
+<section class="s" id="combate"><div class="wrap">
+  <div class="head"><div class="num">10</div><div><h2>Combate</h2><p>Iniciativa rolada sozinha, a vez de cada um em destaque e os ataques a um clique.</p></div></div>
+
+  <figure class="shot"><div class="pw"><img src="img/combate.webp" width="1600" height="1000" alt="Combate na cripta com a iniciativa" loading="lazy"><span class="pin" style="left:73.5%;top:22%">1</span><span class="pin" style="left:73.5%;top:45%">2</span><span class="pin" style="left:73.5%;top:70%">3</span><span class="pin" style="left:3%;top:91%">4</span></div><figcaption>Combate na cripta</figcaption></figure>
+  <ol class="steps"><li><i>1</i><div><b>Rodada e vez.</b> <b>Próximo turno</b> ou a tecla <kbd>N</kbd>; <kbd>Shift</kbd> + <kbd>N</kbd> volta.</div></li><li><i>2</i><div><b>Quem entra.</b> Selecionados, Todos da cena ou Do bestiário. <b>Rolar NPCs</b> rola só os monstros; <b>Rolar todos</b>, o grupo inteiro. Depois, <b>Iniciar combate</b>.</div></li><li><i>3</i><div><b>Lista.</b> Digite o número e use − ou + (ou Enter para dano e Shift + Enter para cura). O menu ⋯ tem mais opções. Se os jogadores rolaram na mesa, digite a iniciativa deles.</div></li><li><i>4</i><div><b>Barra de iniciativa.</b> Embaixo do mapa para você e no topo da TV para os jogadores.</div></li></ol>
+  <h3>Durante a luta</h3>
+  <ul class="pts"><li>Na vez de um monstro, as ações dele aparecem no painel: clique no ataque e o dado rola. Na vez de um herói, aparecem os ataques da ficha.</li><li>Aplique o dano pelos botões do resultado, com o alvo selecionado.</li><li>A etiqueta de dificuldade mostra se a luta está fácil ou mortal para o nível do grupo.</li><li><b>Seguir a vez no mapa</b> centraliza o seu mapa no token da vez. <b>Seguir o turno</b>, no painel da TV, faz o mesmo lá.</li><li><b>Adicionar sem token</b> põe na ordem uma armadilha ou um efeito com turno próprio.</li><li>Com muita gente, a faixa da TV acompanha a vez e mostra quantos ficaram de fora (+4). Token oculto fica fora da iniciativa na TV até você mostrá-lo.</li><li>Monstro com 0 PV fica Morto e sai da iniciativa. Para mudar: <b>Ajustes da mesa → Regras da mesa</b>.</li><li><b>Encerrar</b> limpa a lista de iniciativa.</li></ul>
+  <h3>Cronômetro do turno</h3>
+  <figure class="shot mt"><img src="img/tv-cronometro.webp" width="1200" height="560" alt="TV com a ordem de iniciativa e o tempo da vez" loading="lazy"><figcaption>O tempo da vez na TV</figcaption></figure>
+  <ul class="pts"><li>Na aba Combate, no computador ou no celular, escolha <b>Tempo por turno</b>: de 30 segundos a 3 minutos.</li><li>O tempo aparece na TV só na vez dos personagens com ficha. Monstros, NPCs e tokens ocultos não têm relógio.</li><li>Nos últimos 10 segundos ele fica laranja. No fim, a TV mostra <b>Tempo!</b> e toca um sino. O turno não passa sozinho.</li><li>Dá para pausar, somar 30 segundos ou recomeçar. Na faixa da iniciativa, clicar no tempo também pausa.</li></ul>
+</div></section>
+<section class="s" id="masmorra"><div class="wrap">
+  <div class="head"><div class="num">11</div><div><h2>Masmorras, salas e armadilhas</h2><p>Uma masmorra inteira em segundos: salas, portas, armadilhas, monstros e uma nota pronta em cada sala.</p></div></div>
+
+  <div class="grid2">
+  <figure class="shot "><img src="img/nova-masmorra.webp" width="1000" height="962" alt="Gerador de masmorra com a planta das salas" loading="lazy"><figcaption>Cenas → Nova cena → Masmorra</figcaption></figure>
+  <ol class="steps"><li><i>1</i><div>Escolha o tipo (Cripta, Caverna, Fortaleza ou Esgoto) e o tamanho (Pequena, Média ou Grande).</div></li><li><i>2</i><div>Na planta: <span style="color:#f5c542">●</span> tesouro, <span style="color:#e2574c">●</span> monstros, <span style="color:#e0a040">✕</span> armadilha, e porta roxa é secreta. <b>Outra masmorra</b> sorteia de novo.</div></li><li><i>3</i><div>Diga o nível do tesouro e se quer monstros nas salas, névoa e visão dos personagens.</div></li><li><i>4</i><div><b>Criar cena:</b> a névoa cobre tudo e cada sala já vem marcada, com texto para ler.</div></li></ol></div>
+  <figure class="shot mt"><img src="img/masmorra.webp" width="1600" height="1000" alt="Masmorra criada, com as salas cobertas e marcadas" loading="lazy"><figcaption>Masmorra criada, vista pelo Mestre</figcaption></figure>
+  <h3>Nota da sala</h3>
+  <div class="side" style="--s:420px"><div class="stack">
+  <ul class="pts"><li>Clique no botão <b>Sala</b>, ao lado do nome dela no mapa.</li><li><b>Texto para ler ao entrar</b> vai para a TV num cartão. <b>Notas do Mestre</b> ficam só com você.</li><li><b>Encontro ao entrar</b> e <b>Atalho ao entrar</b> disparam sozinhos: monstros, música, clima, o que você quiser.</li><li><b>Entrar na sala</b> faz tudo num clique: tira a névoa, mostra o texto, leva a câmera da TV e põe o encontro.</li><li>Se preferir por partes: <b>Ler na TV</b> mostra o cartão e vira <b>Retirar da TV</b> para voltar ao mapa (também no controle remoto). Use <b>Câmera da TV aqui</b>, <b>Só revelar</b> e <b>Só o encontro</b>.</li><li>Funciona em qualquer mapa com paredes: ferramenta Áreas prontas → <b>Detectar salas pelas paredes</b>.</li></ul></div><div>
+  <figure class="shot "><img src="img/sala.webp" width="750" height="950" alt="Nota da Sala dos sarcófagos" loading="lazy"><figcaption>Nota da sala</figcaption></figure></div></div>
+  <h3>Armadilhas e portas secretas</h3>
+  <div class="grid2">
+  <figure class="shot "><img src="img/armadilha.webp" width="1125" height="850" alt="Objeto selecionado com a barra de armadilha" loading="lazy"><figcaption>Barra do objeto: armadilha</figcaption></figure>
+  <ul class="pts"><li>Clique num objeto e no botão da bomba para virar armadilha. Escolha uma das 7 prontas: Lâminas giratórias, Fosso escondido, Dardos envenenados, Runa de fogo, Gás sufocante, Raio arcano ou Pedras do teto.</li><li>Cada uma tem dano, teste (Destreza ou Constituição) e CD.</li><li>Ela fica escondida da TV e <b>dispara quando um herói pisa</b>. Depois aparece; clique no botão para rearmar.</li><li><b>Porta secreta:</b> clique na porta e no botão da lupa. Ela parece parede até alguém achar.</li></ul></div>
+</div></section>
+<section class="s" id="vila"><div class="wrap">
+  <div class="head"><div class="num">12</div><div><h2>Vilas, cidades e interiores</h2><p>Gere um lugar inteiro com ruas, rio, casas e moradores, ou monte casa por casa. Cada construção tem nome e um interior mobiliado.</p></div></div>
+
+  <div class="grid2">
+  <figure class="shot "><img src="img/nova-vila.webp" width="1000" height="962" alt="Gerador de vila no estilo steampunk" loading="lazy"><figcaption>Cenas → Nova cena → Vila</figcaption></figure>
+  <ol class="steps"><li><i>1</i><div>Escolha o estilo: Medieval, Steampunk, Moderno ou Cyberpunk. Mudam ruas, prédios, objetos, gente, nomes e interiores.</div></li><li><i>2</i><div>Escolha o tamanho (tabela abaixo). <b>Outra vila</b> sorteia de novo.</div></li><li><i>3</i><div><b>Rio com pontes</b> e <b>Moradores nas ruas</b> são opcionais.</div></li><li><i>4</i><div><b>Criar cena:</b> a vila ganha a própria pasta em Cenas.</div></li></ol></div>
+  <div class="tb"><table><thead><tr><th>Estilo</th><th>Do menor ao maior</th></tr></thead><tbody><tr><td>Medieval</td><td>Aldeia, Vila, Cidade, Capital do reino</td></tr><tr><td>Steampunk</td><td>Vilarejo, Vila operária, Cidade industrial, Capital do vapor</td></tr><tr><td>Moderno</td><td>Vilarejo, Bairro, Cidade, Metrópole</td></tr><tr><td>Cyberpunk</td><td>Posto, Distrito, Cidade, Megacidade</td></tr></tbody></table></div>
+  <figure class="shot mt"><img src="img/vila.webp" width="1037" height="750" alt="Vila medieval vista de cima" loading="lazy"><figcaption>Vila medieval pronta</figcaption></figure>
+  <h3>Entrar nos lugares</h3>
+  <div class="grid2">
+  <figure class="shot "><img src="img/interior.webp" width="1120" height="950" alt="Interior gerado com botão de andares" loading="lazy"><figcaption>Interior e andares</figcaption></figure>
+  <ul class="pts"><li><b>Duplo clique</b> na construção (ou <b>Entrar</b>) abre o interior. Na primeira vez ele é montado com móveis e moradores; depois é sempre o mesmo. Escolha Entrar em 2D ou Entrar em 3D. A tela dos jogadores acompanha a escolha.</li><li>Os personagens dos jogadores a até <b>3 quadrados</b> entram junto. NPCs ficam na rua.</li><li><b>Andares</b> troca de piso. <b>Sair para a rua</b> devolve o grupo à porta do lugar. O mapa da rua recupera a câmera anterior, preservando o enquadramento e o zoom.</li><li>Clique na construção para trocar nome, tipo, telhado, esconder a faixa ou ligar o interior a uma cena sua.</li></ul></div>
+  <h3>Montar à mão</h3>
+  <div class="cols">
+  <figure class="shot "><img src="img/f-construcoes.webp" width="462" height="800" alt="Ferramenta de construções" loading="lazy"><figcaption>Construções</figcaption></figure>
+  <figure class="shot "><img src="img/f-ruas.webp" width="462" height="700" alt="Ferramenta de ruas, praças e rios" loading="lazy"><figcaption>Ruas, praças e rios</figcaption></figure></div>
+  <ul class="pts"><li><b>Construções:</b> 20 tipos, de casa a castelo. Um clique põe no tamanho certo; arrastar escolhe o tamanho.</li><li><b>Ruas, praças e rios:</b> clique nos pontos; as curvas saem suaves. Enter, Esc ou duplo clique termina.</li><li>Os dois têm estilo próprio, e dá para misturar estilos na mesma cena.</li></ul>
+</div></section>
+<section class="s" id="3d"><div class="wrap">
+  <div class="head"><div class="num">13</div><div><h2>Visão 3D</h2><p>O cubo, na barra de baixo do mapa, levanta a cena: casas, rio, árvores e tokens no mesmo lugar do mapa.</p></div></div>
+
+  <div class="cols">
+  <figure class="shot "><img src="img/3d-medieval.webp" width="1120" height="950" alt="Vila medieval em 3D" loading="lazy"><figcaption>Medieval</figcaption></figure>
+  <figure class="shot "><img src="img/3d-steampunk.webp" width="1120" height="950" alt="Cidade steampunk em 3D com engrenagens, trem e dirigível" loading="lazy"><figcaption>Steampunk</figcaption></figure>
+  <figure class="shot "><img src="img/3d-moderno.webp" width="1120" height="950" alt="Cidade moderna em 3D" loading="lazy"><figcaption>Moderno</figcaption></figure>
+  <figure class="shot "><img src="img/3d-cyberpunk.webp" width="1120" height="950" alt="Cidade cyberpunk à noite em 3D" loading="lazy"><figcaption>Cyberpunk</figcaption></figure></div>
+  <h3>Andar pela cena</h3>
+  <div class="tb"><table><thead><tr><th>Comando</th><th>O que faz</th></tr></thead><tbody><tr><td>Arrastar</td><td>Anda: o chão acompanha o mouse</td></tr><tr><td>Botão direito (ou do meio) + arrastar</td><td>Para os lados gira; para cima e para baixo muda o ângulo. O anel dourado mostra em volta de onde</td></tr><tr><td>Roda do mouse, <kbd>+</kbd> / <kbd>-</kbd></td><td>Aproxima e afasta</td></tr><tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou setas</td><td>Anda</td></tr><tr><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>Vira</td></tr><tr><td><kbd>R</kbd> / <kbd>F</kbd></td><td>Ângulo: mais de cima ou mais de lado</td></tr><tr><td><kbd>T</kbd></td><td>Olha reto de cima; de novo, volta a inclinar</td></tr><tr><td>No celular</td><td>Um dedo anda; dois aproximam, giram e inclinam</td></tr><tr><td><kbd>Shift</kbd></td><td>Vai mais rápido</td></tr><tr><td>Duplo clique no chão</td><td>Leva a câmera até lá</td></tr><tr><td><kbd>Esc</kbd> ou Voltar ao mapa</td><td>Fecha</td></tr></tbody></table></div>
+  <p>Os mesmos movimentos ficam nos <b>botões da câmera</b>, à direita: segure para mover sem parar, ou toque para mover um pouco. A bússola vira para o norte do mapa.</p>
+  <h3>Vistas de lado</h3>
+  <div class="cols">
+  <figure class="shot "><img src="img/3d-de-lado.webp" width="1010" height="690" alt="Taverna em 3D vista de frente, com a parede da frente abaixada" loading="lazy"><figcaption>Vista de lado</figcaption></figure>
+  <figure class="shot "><img src="img/3d-andando.webp" width="1010" height="690" alt="Dentro da taverna em 3D, na altura dos olhos" loading="lazy"><figcaption>Andando lá dentro</figcaption></figure></div>
+  <ul class="pts"><li><b>Vista de lado</b> (<kbd>V</kbd> ou o botão na barra de baixo): enquadra a sala inteira de frente, e a parede desse lado abaixa. Aperte de novo para passar ao lado seguinte. Arraste para cima ou para baixo para mudar a altura.</li><li><b>Andar na altura dos olhos</b> (o botão das pegadas): arraste para olhar em volta, até para cima. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou a roda andam, e duplo clique no chão leva até lá. Para sair, use Ver do alto, Vista de lado ou <kbd>T</kbd>.</li><li><kbd>C</kbd> sobe e <kbd>Z</kbd> desce a câmera, em qualquer vista.</li><li>Achou um bom enquadramento? Guarde em <b>Câmeras salvas</b>.</li></ul>
+  <h3>A barra de baixo</h3>
+  <ul class="pts"><li>Ver do alto, ver da rua, girar sozinho e mostrar os nomes dos lugares. Na Demo, os nomes em 3D e os comandos de câmera também valem para a TV dos jogadores. No celular, toque na TV, no topo, para alternar 2D/3D e nomes, mostrar uma imagem ou tirar o que está na TV.</li><li><b>Câmeras salvas:</b> guarda o enquadramento de agora. Um clique voa até lá, e a TV vai junto.</li><li>Hora do dia: a mesma da aba Clima. Mudar em um lugar muda no outro.</li><li>O olho mostra a cena como os jogadores veem. O botão da TV passa a tela deles para 3D.</li></ul>
+  <h3>O que dá para fazer</h3>
+  <ul class="pts"><li><b>Mover tokens:</b> arraste a miniatura. Um anel mostra onde ela cai, com a distância em cima. Esc solta sem mover.</li><li><b>Entrar:</b> clique na construção e em Entrar, ou dê duplo clique. Andares e Sair para a rua ficam no canto de baixo.</li><li><b>Miniaturas:</b> retrato vira cartão em pé; imagem recortada vira figura; quem cai ou morre tomba na base.</li><li>A chuva molha o chão, a neve cobre os telhados e o relevo levanta as casas.</li></ul>
+  <h3>Dentro das casas</h3>
+  <div class="cols">
+  <figure class="shot "><img src="img/3d-taverna.webp" width="1040" height="912" alt="Taverna em 3D com lareira, mesas postas e luz entrando pelas janelas" loading="lazy"><figcaption>Taverna de dia</figcaption></figure>
+  <figure class="shot "><img src="img/3d-andar.webp" width="1040" height="912" alt="Primeiro andar da taverna ao entardecer, com a rua embaixo" loading="lazy"><figcaption>O 1º andar, com a rua lá embaixo</figcaption></figure>
+  <figure class="shot "><img src="img/3d-templo.webp" width="1040" height="912" alt="Templo em 3D com vitrais coloridos" loading="lazy"><figcaption>Templo com vitrais</figcaption></figure>
+  <figure class="shot "><img src="img/3d-bar-cyberpunk.webp" width="1040" height="650" alt="Bar cyberpunk em 3D com letreiros de neon" loading="lazy"><figcaption>Bar cyberpunk</figcaption></figure></div>
+  <ul class="pts"><li><b>Móveis em 3D</b> nos quatro estilos. Lareiras, velas, televisores e letreiros iluminam a sala de verdade.</li><li><b>Escadas:</b> clique na escada e em <b>Subir</b> ou <b>Descer</b>, ou dê duplo clique. A câmera passa por ela.</li><li><b>Hora e clima da rua:</b> dentro de casa valem os da cena lá fora. O sol entra pelas janelas conforme a hora, e a chuva cai só do lado de fora. Se a cena de dentro tiver hora ou clima próprios, valem os dela. O porão não tem janelas.</li><li>As paredes na frente da câmera abaixam sozinhas, e as casas vizinhas saem da frente.</li><li>Paredes, portas, quadros e lustres mudam com o estilo e com o cômodo. São só enfeite: a cena salva e o mapa 2D não mudam.</li></ul>
+  <figure class="shot "><img src="img/3d-tv-dentro.webp" width="1040" height="650" alt="A TV mostrando a taverna em 3D em uma noite de chuva" loading="lazy"><figcaption>Na TV: taverna em uma noite de tempestade</figcaption></figure>
+  <div class="cols mt">
+  <figure class="shot "><img src="img/21-vila-3d-rua.jpg" width="800" height="415" alt="Vista da rua à noite" loading="lazy"><figcaption>Vista da rua, à noite</figcaption></figure>
+  <figure class="shot "><img src="img/23-vila-3d-neve.jpg" width="800" height="449" alt="Praça com neve" loading="lazy"><figcaption>A mesma vila, com neve</figcaption></figure>
+  <figure class="shot "><img src="img/3d-relevo.webp" width="800" height="415" alt="Templo no alto do penhasco" loading="lazy"><figcaption>Relevo: o templo no penhasco</figcaption></figure>
+  <figure class="shot "><img src="img/22-tv-3d-nevoa.jpg" width="800" height="449" alt="TV em 3D com chuva e névoa de guerra" loading="lazy"><figcaption>Na TV: chuva e névoa de guerra</figcaption></figure></div>
+  <div class="tip warn">O 3D serve para mostrar o lugar e mover tokens. Desenhar, medir e cuidar do combate continua no mapa 2D. Use o seletor Qualidade gráfica 3D para escolher Automático, Baixo, Médio ou Alto. O nível baixo simplifica a geometria e mantém rio, moinhos e fogo animados. A definição também se ajusta ao desempenho do aparelho.</div>
+</div></section>
+<section class="s" id="luz"><div class="wrap">
+  <div class="head"><div class="num">14</div><div><h2>Luz, névoa, clima e relógio</h2><p>Escureça a cena e a TV mostra só o que os heróis enxergam.</p></div></div>
+
+  <div class="side" style="--s:320px"><div class="stack">
+  <h3>Clima</h3>
+  <ul class="pts"><li>Limpo, Chuva, Tempestade, Neve, Névoa, Folhas, Brasas, Vaga-lumes, Areia e Cinzas, com <b>Intensidade</b> e <b>Vento</b>.</li><li><b>Visto de cima</b> desenha o efeito para mapas vistos do alto; <b>Normal</b> cai de cima para baixo na tela.</li><li><b>Cores</b> (embaixo da Hora do dia): mude o gradiente da hora escolhida, com a cor de cima, a de baixo e a força, ou toque numa cor pronta, como Lua cheia, Noite sangrenta e Amanhecer frio. Vale para todas as cenas da campanha, na TV e no 3D. <b>Voltar às cores de fábrica</b> desfaz.</li><li><b>Hora do dia</b>, <b>Relâmpagos</b>, <b>Tochas tremulando</b> e <b>Bordas escuras</b>.</li><li><b>Prontos</b> junta tudo num clique: Tempestade noturna, Nevasca, Floresta ao entardecer, Cripta, Vulcão, Deserto e Noite calma.</li></ul>
+  <h3>Escuridão e visão</h3>
+  <ol class="steps"><li><i>1</i><div>Suba a <b>Escuridão</b> até o ponto que quiser, de dia claro a breu.</div></li><li><i>2</i><div>Ligue a <b>Visão dos personagens</b>: a TV mostra só o que os tokens dos jogadores enxergam, e as paredes bloqueiam. <b>Alcance da visão</b> em 0 é sem limite.</div></li><li><i>3</i><div>Dê luz a quem precisa: tocha, lampião ou vela, no painel do token. Objetos também iluminam.</div></li><li><i>4</i><div>Ligue a <b>Névoa de guerra</b> para a TV lembrar o que já foi explorado.</div></li></ol></div><div>
+  <figure class="shot "><img src="img/p-clima.webp" width="518" height="950" alt="Aba Clima" loading="lazy"><figcaption>Aba Clima</figcaption></figure></div></div>
+  <div class="grid2 mt">
+  <figure class="shot "><img src="img/tv-escuro.webp" width="1600" height="900" alt="TV na cripta escura: só o que a luz alcança" loading="lazy"><figcaption>Na TV: só o que a luz alcança</figcaption></figure>
+  <ul class="pts"><li><b>Visão no escuro:</b> sai da raça da ficha (anão e elfo, 12 células; drow, 24; em 2024, anão e orc também 24) ou do valor posto no token.</li><li>Uma fogueira longe aparece na TV se nenhuma parede estiver na frente.</li><li>Para conferir o que eles veem, use <b>Ver como jogador</b>, no painel da TV.</li></ul></div>
+  <h3>Relógio do jogo</h3>
+  <ul class="pts"><li>Avance o tempo por botões. Tochas e velas queimam 1 hora de jogo; lampiões, 6. Você recebe um aviso antes de apagarem.</li><li><b>Seguir o relógio do jogo</b> faz o dia e a noite mudarem sozinhos na cena.</li><li>O clima pode ser fixo ou mudar sozinho com as horas.</li></ul>
+</div></section>
+<section class="s" id="som"><div class="wrap">
+  <div class="head"><div class="num">15</div><div><h2>Som e trilha</h2><p>O som sai do computador. Ambientações prontas misturam música e barulhos do lugar.</p></div></div>
+
+  <div class="trio3">
+  <figure class="shot "><img src="img/p-som-ambiente.webp" width="518" height="950" alt="Som, aba Ambiente" loading="lazy"><figcaption>Ambiente</figcaption></figure>
+  <figure class="shot "><img src="img/p-som-trilha.webp" width="518" height="950" alt="Som, aba Trilha" loading="lazy"><figcaption>Trilha</figcaption></figure>
+  <figure class="shot "><img src="img/p-som-efeitos.webp" width="518" height="950" alt="Som, aba Efeitos" loading="lazy"><figcaption>Efeitos</figcaption></figure></div>
+  <div class="tb"><table><thead><tr><th>Aba</th><th>O que tem</th></tr></thead><tbody><tr><td>Ambiente</td><td>26 modelos prontos (taverna, mercado, ferraria, floresta...). Um clique troca com transição suave; outro botão soma ao que já toca</td></tr><tr><td>Música</td><td>11 climas: Taverna, Viagem, Calma, Magia, Mistério, Masmorra, Terror, Combate, Chefe, Drama e Vitória. O botão com o <b>1</b> repete a música atual em loop</td></tr><tr><td>Trilha</td><td>A música troca sozinha conforme o jogo</td></tr><tr><td>Efeitos</td><td>130 botões de som. <b>V1</b>, <b>V2</b>... escolhem a gravação; sem escolher, sorteia</td></tr><tr><td>Favoritos</td><td>O que você marcou com a estrela</td></tr><tr><td>Mixer</td><td>Volume de música, ambiente e efeitos, tempo de transição e o eco do lugar</td></tr><tr><td>Biblioteca</td><td>Todos os sons e o envio dos seus MP3 e OGG</td></tr></tbody></table></div>
+  <h3>Minhas ambientações</h3>
+  <ol class="steps"><li><i>1</i><div>Em Ambiente, clique em <b>Nova</b>, ou copie um modelo pronto.</div></li><li><i>2</i><div>Some camadas: <b>Ambiente em loop</b> (chuva), <b>Playlist de músicas</b> e <b>Efeitos aleatórios</b> (um trovão de tempos em tempos).</div></li><li><i>3</i><div>Em <b>Tocar sozinha ao abrir a cena</b>, escolha as cenas. Daí em diante, abrir o mapa já muda o som.</div></li></ol>
+  <h3>Trilha automática</h3>
+  <div class="side" style="--s:320px"><div class="stack">
+  <ul class="pts"><li>Ligue <b>Trilha automática</b> e escolha a música de <b>Explorar</b>, <b>Combate</b>, <b>Chefe</b> e <b>Vitória</b>. Dá para mudar só numa cena.</li><li>Começou o combate, toca combate. Contra um monstro com ND 3 acima do nível médio, ou um monstro sozinho do nível do grupo, toca chefe.</li><li>Acabou: toca vitória e, 40 segundos depois, volta para explorar. Sem música de explorar, volta a que tocava antes do combate ou fica em silêncio.</li><li>Desligada, a trilha não muda mais nada sozinha.</li><li><b>Narração</b> abaixa música e ambiente para a sua voz aparecer.</li><li><b>Acústica do lugar</b> põe eco de sala, templo, masmorra ou caverna nos efeitos.</li><li><kbd>M</kbd> pausa e continua; <kbd>Shift</kbd> + <kbd>M</kbd> para tudo.</li><li>O fone "Ouvir só aqui" testa um som sem tocar na mesa.</li></ul></div><div>
+  <figure class="shot "><img src="img/p-som-mixer.webp" width="518" height="950" alt="Som, aba Mixer" loading="lazy"><figcaption>Mixer</figcaption></figure></div></div>
+</div></section>
+<section class="s" id="tv"><div class="wrap">
+  <div class="head"><div class="num">16</div><div><h2>A TV dos jogadores</h2><p>A tela deles mostra o mapa sem os seus segredos. Você controla a câmera e o que aparece.</p></div></div>
+
+  <div class="side" style="--s:320px"><div class="stack">
+  <h3>Câmera</h3>
+  <ul class="pts"><li><b>Mostrar o que vejo</b> copia o seu enquadramento. <b>Ir para a seleção</b> foca no token escolhido.</li><li><b>Afastar a TV</b>, <b>Aproximar a TV</b> e <b>Enquadrar a cena</b>.</li><li><b>Ver como jogador</b> mostra no seu monitor o que eles estão vendo.</li></ul>
+  <h3>O que aparece</h3>
+  <ul class="pts"><li><b>Câmera 3D da TV:</b> com a TV em 3D, o botão da filmadora na barra do mapa abre um painel com a imagem ao vivo da TV. Escolha Do alto, De lado ou Do chão, segure as setas para mover e use as <b>Câmeras salvas</b>, sem abrir o 3D no seu computador. No celular fica em Mais, Tela.</li><li><b>Tela preta</b>, com uma mensagem se quiser ("Intervalo — voltamos já").</li><li><b>Mostrar imagem:</b> envie cartas, retratos e pistas, e clique para abrir em tela cheia. <b>Tirar da tela</b> fecha.</li><li><b>Iniciativa na TV</b>, <b>Seguir o turno</b>, <b>Cena em 3D</b> e <b>Título ao trocar de cena</b>.</li><li><b>Troca de cena:</b> corte preto, cortina de teatro, tinta ou névoa. A amostra ao lado mostra como fica. O que era da cena anterior (fala, pistas, imagem, cartão, enigma, loja e teste) sai da TV junto com ela.</li><li><b>Barras de vida:</b> Todos, Só Mestre ou Ninguém.</li></ul></div><div>
+  <figure class="shot "><img src="img/tv-painel.webp" width="432" height="950" alt="Painel da TV" loading="lazy"><figcaption>Painel da TV</figcaption></figure></div></div>
+  <div class="cols mt">
+  <figure class="shot "><img src="img/tv-combate.webp" width="1600" height="900" alt="TV durante um combate" loading="lazy"><figcaption>Mapa na TV</figcaption></figure>
+  <figure class="shot "><img src="img/09-tv-cartao.jpg" width="800" height="450" alt="Cartão de texto na TV" loading="lazy"><figcaption>Cartão de texto</figcaption></figure></div>
+  <div class="cols mt">
+  <figure class="shot "><img src="img/tv-cortina.webp" width="1200" height="675" alt="Cortina vermelha abrindo para a cena nova" loading="lazy"><figcaption>Troca de cena com cortina</figcaption></figure></div>
+</div></section>
+<section class="s" id="roteiro"><div class="wrap">
+  <div class="head"><div class="num">17</div><div><h2>História, planejamento e painel do Mestre</h2><p>Entenda a trama inteira antes; na mesa, siga os tópicos na ordem que os jogadores levarem.</p></div></div>
+
+  <h3>História</h3>
+  <p>No <b>Mundo</b> (o livro no topo, ou <kbd>J</kbd>), a <b>História</b> é o primeiro item da lista. Ali fica a trama inteira, só para você: o que aconteceu, quem é quem, o que não pode faltar e como pode acabar. Nada daqui vai para a TV.</p>
+  <ul class="pts"><li>Clique em <b>Escrever a história</b> (ou <b>Editar história</b>).</li><li>Comece a linha com <code>#</code> para fazer um título e com <code>-</code> para um tópico. Texto entre <code>**dois asteriscos**</code> fica em destaque.</li><li>As histórias prontas já trazem esta parte preenchida, e abrem nela.</li><li>No celular, abra <b>Mais → Mundo</b>.</li><li><b>A mesma nota em duas telas:</b> se as duas mudarem o texto, a Távola pergunta qual fica: <b>Ficar com o meu</b> ou <b>Usar o da outra tela</b>.</li><li>Fechou a nota sem conexão? O texto espera neste aparelho e volta quando você abrir a nota de novo.</li></ul>
+  <figure class="shot"><img src="img/p-historia.webp" width="1280" height="938" alt="História no alto da lista do Mundo, com a trama em tópicos" loading="lazy"><figcaption>Mundo → História</figcaption></figure>
+  <div class="side" style="--s:320px"><div class="stack">
+  <h3>Planejamento</h3>
+  <ol class="steps"><li><i>1</i><div>Em <b>Mestre → Planejamento</b>, clique em <b>Planejar a sessão</b> (ou <b>Editar</b>).</div></li><li><i>2</i><div>Cada momento tem título, a <b>sessão</b> a que pertence e tópicos, um por linha. O que vem antes dos dois-pontos fica em destaque: <code>Pista: a chave quebrada</code>.</div></li><li><i>3</i><div>Se quiser, ponha uma descrição curta para a TV e ações: abrir cena, tocar música, pôr encontro, mudar o clima e mais.</div></li><li><i>4</i><div>No jogo, abra o momento que combina com o que a mesa fez, em qualquer ordem. Abrir só mostra os tópicos para você.</div></li><li><i>5</i><div><b>Levar para a mesa</b> faz as ações. Marque a caixinha do que já aconteceu; a sessão terminada se recolhe.</div></li></ol>
+  <p><kbd>PageDown</kbd> e <kbd>PageUp</kbd> levam para a mesa o momento seguinte ou o anterior.</p></div><div>
+  <figure class="shot cut"><img src="img/p-planejamento.webp" width="518" height="950" alt="Planejamento em tópicos, dividido por sessão" loading="lazy"><figcaption>Mestre → Planejamento</figcaption></figure></div></div>
+  <h3>Importar uma aventura escrita</h3>
+  <div class="grid2">
+  <figure class="shot "><img src="img/08-importar-aventura.png" width="800" height="500" alt="Prévia da aventura importada" loading="lazy"><figcaption>Importar aventura</figcaption></figure>
+  <ul class="pts"><li>Clique no livro, ao lado de Editar, e cole o texto ou abra um <code>.txt</code>. De um PDF, copie o texto e cole.</li><li>Cada título vira um momento. O texto entre aspas vira "ler em voz alta". Monstros citados ("três goblins") viram encontros.</li><li>Confira a prévia e tire o que não quiser.</li><li>Os monstros entram escondidos quando você leva o momento para a mesa.</li></ul></div>
+  <h3>Conferir a sessão</h3>
+  <ul class="pts"><li><b>Conferir a sessão</b>, acima dos momentos, olha o planejamento, os atalhos, as cenas que ele usa e a cena aberta.</li><li>Em vermelho, o que vai falhar: encontro, cena ou atalho apagado e imagem que sumiu do disco. Em amarelo, o que pode ter ficado para trás: sala sem texto, momento vazio, cena sem música.</li><li><b>Ir</b> leva até o lugar. Se for uma cena, ela abre na mesa e a TV acompanha: confira antes de os jogadores chegarem.</li></ul>
+  <h3>Botões do Palco no planejamento</h3>
+  <ul class="pts"><li>Num momento do planejamento, adicione a ação <b>Palco</b> e escolha: chefe, fala, relógio, pista, enigma, loja, viagem, abertura, fim da sessão ou tirar tudo da TV.</li><li><b>Só quando eu tocar no botão do momento</b> já vem marcado: a ação vira um botão e nada acontece antes do toque. Desmarque para acontecer ao levar para a mesa.</li><li>Os botões aparecem também no celular, nas abas Agora e Mestre.</li></ul>
+  <h3 id="palco">Palco: contar a história na TV</h3>
+  <p>Em <b>Mestre → Palco</b>, no computador e no celular. Clique no nome de cada parte para abrir ou fechar. <b>Parar tudo</b> tira da TV o que cobre o mapa.</p>
+  <div class="cols">
+  <figure class="shot "><img src="img/tv-dialogo.webp" width="1200" height="675" alt="Retrato grande e fala de um personagem na TV" loading="lazy"><figcaption>Diálogo</figcaption></figure>
+  <figure class="shot "><img src="img/tv-viagem.webp" width="1200" height="675" alt="Caminho desenhado no mapa com o dia da viagem" loading="lazy"><figcaption>Viagem no mapa</figcaption></figure></div>
+  <ul class="pts"><li><b>Diálogo:</b> escolha um personagem do elenco ou alguém da cena aberta. Escreva a fala e aperte Enter. <b>Guardar</b> deixa a fala pronta para um toque. Mude o <b>Nome na TV</b> se os jogadores ainda não sabem quem ele é.</li><li><b>Mapa-múndi e viagem:</b> tudo num lugar só. No <a href="#mapa-mundi">mapa-múndi</a>, <b>Viajar</b> calcula os dias sozinho. Para usar um mapa seu, <b>Desenhar viagem em outra imagem</b> abre o editor, no computador: escolha a imagem, clique na saída, nas curvas e na chegada, e diga os dias e a chance de encontro por dia. A viagem montada fica guardada ali.</li><li><b>Viajar</b> desenha o caminho na TV. Se sair um encontro, a viagem para e uma faixa aparece no alto da tela, no computador e no celular, em qualquer aba. <b>Ir para a cena</b> tira a viagem da TV e mostra a cena aberta, para a luta; <b>Seguir viagem</b> continua dali. A faixa fica até você decidir. Para desistir, use <b>Encerrar a viagem</b>, no Palco. O relógio do jogo avança junto, se você quiser.</li><li><b>Fim da sessão:</b> mostra as pistas reveladas hoje, os relógios que estão na TV e o seu gancho. Termina em tela preta. O gancho entra sozinho na próxima abertura, ao clicar em <b>Montar</b>.</li></ul>
+  <div class="cols mt">
+  <figure class="shot "><img src="img/tv-relogio.webp" width="1200" height="675" alt="Relógio de ameaça no canto da TV" loading="lazy"><figcaption>Relógio de ameaça</figcaption></figure>
+  <figure class="shot "><img src="img/tv-chefe.webp" width="1200" height="675" alt="Entrada de chefe com holofote e nome grande" loading="lazy"><figcaption>Entrada de chefe</figcaption></figure></div>
+  <div class="cols mt">
+  <figure class="shot "><img src="img/tv-pistas.webp" width="1200" height="686" alt="Quadro de cortiça com retratos, bilhetes e fios" loading="lazy"><figcaption>Quadro de pistas</figcaption></figure>
+  <figure class="shot "><img src="img/tv-abertura.webp" width="1200" height="675" alt="Quadro da abertura com imagem e texto" loading="lazy"><figcaption>Abertura da sessão</figcaption></figure></div>
+  <div class="side mt" style="--s:320px"><div class="stack">
+  <ul class="pts"><li><b>Relógio de ameaça:</b> dê um nome e o número de pedaços. O <b>+</b> avança, com som, e o círculo vai do dourado ao vermelho. O botão da TV mostra ou esconde. O nome fica visível para todos: escreva só o que eles podem saber.</li><li><b>Entrada de chefe:</b> escolha o token, escreva uma frase se quiser e clique em <b>Entrar em cena</b>. Token oculto é revelado. A coroa, no painel do token, faz o mesmo. Se a cena usa névoa ou visão, revele o lugar dele antes.</li><li><b>Quadro de pistas:</b> <b>Montar o quadro</b> abre o mural, no computador. Crie cartões com título, texto e imagem, arraste para mover e use <b>Ligar ou soltar um fio</b>. Os cartões começam escondidos; <b>Revelar</b> mostra um de cada vez, também pelo celular.</li><li><b>Abertura da sessão:</b> <b>Montar</b> cria um quadro para cada cena da sessão escolhida. Corte o que sobra, melhore o texto e troque as imagens. <b>Passar na TV</b> tira a tela preta, toca a música escolhida e volta sozinho para o mapa. Se já havia música, ela volta no fim.</li></ul></div><div>
+  <figure class="shot cut"><img src="img/p-palco.webp" width="518" height="950" alt="Painel Palco com diálogo, relógios e chefe" loading="lazy"><figcaption>Mestre → Palco</figcaption></figure></div></div>
+  <h3 id="enigmas">Enigmas, loja, teste em grupo e placar</h3>
+  <p>Também no <b>Palco</b>. O grupo olha a TV e decide; você mexe pelo computador ou pelo celular.</p>
+  <div class="cols">
+  <figure class="shot "><img src="img/tv-enigma.webp" width="1200" height="675" alt="Pedras com runas, algumas acesas, na TV" loading="lazy"><figcaption>Enigma de pedras</figcaption></figure>
+  <figure class="shot "><img src="img/tv-loja.webp" width="1200" height="675" alt="Lista de itens com preços na TV" loading="lazy"><figcaption>Loja</figcaption></figure></div>
+  <div class="cols mt">
+  <figure class="shot "><img src="img/tv-grupo.webp" width="1200" height="675" alt="Retratos dos heróis com quem passou e quem falhou" loading="lazy"><figcaption>Teste em grupo</figcaption></figure>
+  <figure class="shot "><img src="img/tv-placar.webp" width="1200" height="675" alt="Placar de sucessos e falhas no canto do mapa" loading="lazy"><figcaption>Placar de desafio</figcaption></figure></div>
+  <ul class="pts mt"><li><b>Enigmas:</b> escolha <b>Pedras</b> (tocar na ordem), <b>Alavancas</b> (acertar a posição) ou <b>Código</b> (girar os anéis e testar). A solução vem sorteada e aparece só para você: troque ou sorteie outra. <b>Mostrar na TV</b> e toque nas peças conforme o grupo pedir. Pedra errada apaga todas. A lâmpada mostra a dica.</li><li><b>Loja:</b> Ferreiro, Armazém, Boticário, Estábulo e Taverna já vêm com estoque e preços. Mude o preço, a quantidade (vazio é à vontade) ou escreva o seu item. As moedas ao lado do item vendem um; quando acaba, a TV mostra <b>Esgotado</b>. O desconto vale para tudo de uma vez. O vendedor pode falar por cima, com o <b>Diálogo</b>.</li><li><b>Teste em grupo:</b> dê um nome, escolha quem faz e quantos precisam passar: metade, todos ou um. Cada um rola o próprio dado e você marca ✓ ou ✗. No fim a TV diz se o grupo conseguiu.</li><li><b>Placar de desafio:</b> para uma fuga, um ritual ou uma negociação. Diga quantos sucessos vencem e quantas falhas perdem, e some conforme as rolagens. Fica no canto da TV, sem cobrir o mapa. Com o placar aberto, <b>Contar no placar</b> leva o resultado do teste em grupo.</li></ul>
+  <h3>Ideias: "E agora?"</h3>
+  <div class="side" style="--s:320px"><div class="stack">
+  <ul class="pts"><li>O grupo saiu do planejado? <b>E agora?</b> sorteia alguém, um lugar por perto, um boato e uma complicação.</li><li>O sorteio segue o estilo da mesa e o lugar da cena aberta. Se o palpite do lugar estiver errado, troque na lista.</li><li>A seta em cada linha troca só aquela parte. A chave guarda o boato ou a complicação nos segredos da cena.</li><li>Se você tem um segredo por revelar que cabe ali, ele aparece embaixo.</li><li>Ao lado ficam <b>NPC</b>, <b>Taverna</b>, <b>Tesouro</b> e <b>Encontro</b>. <b>Mostrar na TV</b> esconde o segredo e o desejo da pessoa. <b>Salvar no diário</b> guarda.</li></ul></div><div>
+  <figure class="shot cut"><img src="img/p-ideias.webp" width="518" height="950" alt="Ideias com o sorteio de alguém, lugar e boato" loading="lazy"><figcaption>Mestre → Ideias</figcaption></figure></div></div>
+  <h3>As outras partes do painel Mestre</h3>
+  <div class="side" style="--s:320px"><div class="stack">
+  <ul class="pts"><li><b>Grupo</b> (aba Personagens): vida, CA e percepção passiva de todos. A espada tira e o coração devolve o valor escolhido em cima. O dado gasta um dado de vida; <b>Descanso longo (todos)</b> recupera o grupo. Quem cai mostra os testes contra a morte.</li><li><b>Notas:</b> lembretes de cada cena, só seus.</li><li><b>Segredos</b>, embaixo das notas: o que os jogadores não sabem, quem sabe e em que cena cabe. Marque quando for revelado; a data fica guardada. Nunca aparecem na TV.</li><li><b>Resumo da sessão</b> (aba Dados): cenas abertas, combates, vida e rolagens da sessão. Dá para copiar, mandar ao chat ou baixar.</li></ul></div><div>
+  <figure class="shot cut"><img src="img/p-grupo.webp" width="517" height="625" alt="Grupo com vida, CA e percepção" loading="lazy"><figcaption>Personagens → Grupo</figcaption></figure></div></div>
+</div></section>
+<section class="s" id="diario"><div class="wrap">
+  <div class="head"><div class="num">18</div><div><h2>Diário do mundo</h2><p>Caderno da campanha, com mapa-múndi, linha do tempo, mapa mental e árvore genealógica.</p></div></div>
+
+  <figure class="shot "><img src="img/diario-pagina.webp" width="1600" height="1000" alt="Página do diário com a árvore de pastas" loading="lazy"><figcaption>Uma página de sessão</figcaption></figure>
+  <ol class="steps"><li><i>1</i><div>Abra pelo livro no topo ou com <kbd>J</kbd>. Clique em <b>Novo</b> e escolha uma pasta, uma página ou uma ferramenta.</div></li><li><i>2</i><div>As páginas têm modelos: Sessão de jogo, NPC, Local, Missão, Item mágico, História e mundo, Facção e Em branco. Cada seção vazia mostra em cinza um exemplo curto (Objetivo: resgatar o ferreiro da cripta; Complicações: o ritual termina à meia-noite), que some quando você escreve. O botão <b>Dicas</b> liga e desliga.</div></li><li><i>3</i><div>Escreva com títulos, listas, checklist, tabela e imagem. A citação é o formato do "texto para ler".</div></li><li><i>4</i><div><b>Inserir</b> põe no texto um monstro, um encontro com botão de lutar, um link para outra nota ou uma rolagem clicável.</div></li><li><i>5</i><div><b>Registro rápido</b>, embaixo, anota com horário o que acabou de acontecer.</div></li><li><i>6</i><div>Arraste na lista para organizar. <b>Fixar</b> mantém no alto. A busca procura no título e no texto.</div></li></ol>
+  <h3>Ferramentas do mundo</h3>
+  <div class="cols">
+  <figure class="shot "><img src="img/diario-mundo.webp" width="1600" height="1000" alt="Mapa-múndi gerado" loading="lazy"><figcaption>Mapa-múndi</figcaption></figure>
+  <figure class="shot "><img src="img/diario-linha.webp" width="1600" height="1000" alt="Linha do tempo do reino" loading="lazy"><figcaption>Linha do tempo</figcaption></figure>
+  <figure class="shot "><img src="img/diario-mental.webp" width="1600" height="1000" alt="Mapa mental" loading="lazy"><figcaption>Mapa mental</figcaption></figure>
+  <figure class="shot "><img src="img/diario-familia.webp" width="1600" height="1000" alt="Árvore genealógica" loading="lazy"><figcaption>Árvore genealógica</figcaption></figure></div>
+  <ul class="pts"><li><b>Mapa-múndi:</b> reinos, estradas, névoa e viagens na TV. Está explicado logo abaixo.</li><li><b>Linha do tempo:</b> eventos e eras no calendário que você inventar, com a marca do ano atual. Dá para ver em linha ou em lista.</li><li><b>Mapa mental:</b> <kbd>Tab</kbd> cria um filho, <kbd>Enter</kbd> um irmão, <kbd>F2</kbd> edita. <b>Organizar</b> arruma tudo.</li><li><b>Árvore genealógica:</b> pessoas, cônjuges, pais e filhos, com anos de vida.</li></ul>
+  <h3 id="mapa-mundi">Mapa-múndi</h3>
+  <p>Crie em <b>Novo → Mapa-múndi</b>, no Diário, ou em <b>Mestre → Palco → Mapa-múndi e viagem</b>. O mapa novo já vem com o visual do estilo da mesa; na fantasia, é o <b>Cartógrafo</b>, a tinta sobre papel. Mapas feitos em versões antigas abrem iguais.</p>
+  <ol class="steps"><li><i>1</i><div><b>Gerar:</b> clique em <b>Sortear</b> até gostar da forma. Ajuste oceano, continentes, clima, umidade e rios. <b>Desenhar o contorno da terra</b> deixa você riscar os continentes; o gerador faz a costa, as montanhas e os rios. <b>Começar só com mar</b> deixa o mapa vazio para você pintar a terra.</div></li><li><i>2</i><div><b>Criar reinos:</b> escolha quantos reinos e cidades. O mapa ganha fronteiras, castelos, estradas, rotas marítimas e nomes. Gostou de um reino ou de uma cidade? Clique nele e use <b>Travar</b>: o próximo sorteio não mexe. O que você criou nunca sai.</div></li><li><i>3</i><div><b>Desenhar montanhas e florestas</b> cobre o mapa de carimbos conforme o terreno.</div></li><li><i>4</i><div><b>Mostrar na TV</b> põe o mapa em tela cheia, ao vivo. O que você muda aparece para os jogadores na hora.</div></li></ol>
+  <figure class="shot mt"><img src="img/mundo-pincel.webp" width="1599" height="750" alt="Mapa-múndi pintado do zero, com o painel dos pincéis de terreno" loading="lazy"><figcaption>Um mundo pintado do zero, no visual Cartógrafo</figcaption></figure>
+  <figure class="shot mt"><img src="img/mundo-visuais.webp" width="1600" height="1004" alt="O mapa-múndi em tinta à mão, steampunk, cyberpunk e moderno" loading="lazy"><figcaption>Tinta à mão, Steampunk, Cyberpunk e Moderno. Há também Cartógrafo, Atlas, Pergaminho e Satélite</figcaption></figure>
+  <h3>Ferramentas, na barra à esquerda do mapa</h3>
+  <ul class="pts"><li><b>Mover:</b> clique para escolher, arraste para mover. O painel do item esconde, trava, duplica e apaga. <kbd>Ctrl</kbd>+<kbd>D</kbd> duplica e <kbd>Delete</kbd> apaga.</li><li><b>Terra:</b> arraste para criar terra ou mar. A costa se recorta sozinha.</li><li><b>Relevo:</b> montanhas, colinas e planície. <b>Bioma:</b> floresta, campo, deserto, neve e pântano. Serras e árvores nascem junto, e os rios se ajustam quando você solta. <b>Voltar ao terreno sorteado</b> apaga só onde passar.</li><li><b>Rio:</b> clique numa serra. Ele desce sozinho até o mar, um lago ou outro rio.</li><li><b>Estrada:</b> clique em duas cidades. O caminho desvia das serras e aproveita as estradas que já existem. Serve também para trilha e rota marítima.</li><li><b>Região:</b> passe o cursor para ver a fronteira e clique para criar o reino, já com nome. <b>Tamanho do reino</b> vai de feudo a império.</li><li>Em <b>Rio</b>, <b>Estrada</b> e <b>Região</b>, <b>Ponto a ponto</b> volta ao traço à mão. Com <b>Mover</b>, escolha a linha e arraste os pontos: o claro, no meio, cria outro, e dois cliques num ponto o apagam.</li><li><b>Lugar:</b> marcador com ícone, cor, tamanho ou uma imagem sua. <b>Gerar vila</b> e <b>Gerar masmorra</b> criam a cena já ligada ao lugar. Ligue também uma página do Diário.</li><li><b>Texto:</b> quatro tipos de letra, com curva e inclinação.</li><li><b>Carimbo:</b> montanhas, árvores, castelos, navios, monstros, fábricas, prédios e mais. <b>Espalhar</b> pinta uma floresta inteira arrastando.</li><li><b>Terreno:</b> aparece quando o mapa é uma imagem sua, no lugar de Terra, Relevo e Bioma, e pinta por cima dela.</li><li><b>Token:</b> o grupo, um exército, um navio. O primeiro já vem marcado como o grupo dos jogadores.</li><li><b>Névoa:</b> <b>Cobrir o mapa com névoa</b> e arraste para revelar. Na TV ela é fechada e nada aparece por baixo.</li><li><b>Áreas prontas para revelar:</b> em <b>Névoa</b>, marque antes da sessão com <b>Marcar caixa</b> ou <b>Contornar</b>, ou use <b>Uma área por reino</b>. Na hora, clique na etiqueta <b>Revelar</b> em cima do mapa, ou em <b>Mestre → Palco</b>, e a névoa sai soprada na TV.</li><li><b>Tirar da TV:</b> com o mapa-múndi na TV, o botão <b>Tirar mapa-múndi da TV</b> fica na barra de cima, em qualquer aba. No celular, use <b>Parar tudo</b> na aba <b>Agora</b>.</li><li><b>Régua:</b> mede a distância e mostra os dias a pé, de carroça, a cavalo, de navio, de carro e pelo ar.</li></ul>
+  <h3>No alto do mapa</h3>
+  <ul class="pts"><li><b>Desfazer</b> e <b>Refazer</b> valem para tudo no mapa (<kbd>Ctrl</kbd>+<kbd>Z</kbd> e <kbd>Ctrl</kbd>+<kbd>Y</kbd>). A lista recomeça se o mapa mudar em outro aparelho ou numa viagem.</li><li><b>Aparência:</b> visual, cores do terreno, título, moldura, rosa dos ventos, legenda, barra de escala e grade. A <b>largura do mapa em km</b> é o que a régua e as viagens usam.</li><li><b>Lugares:</b> busca, o olho que revela ou esconde cada item e as camadas, que podem ser escondidas ou travadas. O que está escondido aparece apagado para você e não vai para a TV.</li><li><b>TV: o que vejo</b> aproxima a TV do pedaço que está na sua tela.</li><li><b>Criar cena</b> transforma o mapa numa cena da mesa, só com o que os jogadores podem ver.</li><li><b>PDF</b> prepara o mapa para imprimir em A4, A3 ou Carta, numa folha ou em pôster de várias. <b>Cópia do Mestre</b> leva também o que está escondido.</li></ul>
+  <h3>Viajar pelo mapa</h3>
+  <div class="side" style="--s:300px"><div class="stack">
+  <ul class="pts"><li>Clique num lugar e em <b>Viajar até aqui</b>, ou use <b>Viajar</b> no alto. Escolha de onde o grupo sai e como vai.</li><li>O caminho segue as estradas quando compensa; de navio, segue as rotas marítimas e os rios desenhados por você. A distância e os dias saem da escala, e você pode mudar os dias.</li><li><b>Personalizar a rota</b> abre o mapa para você desenhar o caminho: clique por onde o grupo deve passar, arraste um ponto para mover e clique nele para tirar. Desmarque <b>Seguir as estradas entre os pontos</b> para ir em linha reta. Os dias se ajustam sozinhos.</li><li><b>Viajar na TV</b> desenha o caminho e abre a névoa em volta. Se sair um encontro, a viagem para: veja <a href="#palco">Palco</a>.</li><li>O grupo fica no mapa onde a viagem parou, pronto para a próxima.</li><li><b>Rotas por dia:</b> em <b>Viajar</b>, <b>Guardar rota</b> deixa o caminho no mapa, com cor, nome e um número a cada dia. Guarde várias. Arraste a <b>Régua de dias</b> para ver onde cada uma está, ou use <b>Andar na TV</b> para o grupo assistir. O olho esconde uma rota.</li><li>No celular, em <b>Mestre → Palco → Mapa-múndi e viagem</b>: régua de dias, mostrar na TV, tocar num lugar para a TV ir até lá, revelar, viajar e abrir a cena ligada.</li></ul>
+  <figure class="shot "><img src="img/mundo-viagem.webp" width="1200" height="675" alt="Caminho do grupo abrindo a névoa do mapa-múndi na TV" loading="lazy"><figcaption>Viagem na TV, com a névoa se abrindo</figcaption></figure>
+  <figure class="shot "><img src="img/mundo-nevoa.webp" width="1200" height="675" alt="Névoa sendo soprada de um reino do mapa-múndi" loading="lazy"><figcaption>A névoa sendo soprada na TV</figcaption></figure>
+  <figure class="shot "><img src="img/mundo-rotas.webp" width="1200" height="750" alt="Duas rotas coloridas no mapa-múndi, com os dias numerados" loading="lazy"><figcaption>Rotas por dia</figcaption></figure></div><div>
+  <figure class="shot cut"><img src="img/cel-mundo.webp" width="480" height="909" alt="Mapa-múndi no controle do celular, com a lista de lugares" loading="lazy"><figcaption>No celular</figcaption></figure></div></div>
+</div></section>
+<section class="s" id="botoes"><div class="wrap">
+  <div class="head"><div class="num">19</div><div><h2>Botões de atalho</h2><p>Um botão que faz várias coisas em ordem: escurece a TV, toca um trovão, troca a cena e acende tudo de novo.</p></div></div>
+
+  <div class="side" style="--s:320px"><div class="stack">
+  <ol class="steps"><li><i>1</i><div>Na aba <b>Atalhos</b>, clique em <b>Usar exemplos</b> para ver como funciona, ou em <b>Criar atalho</b>.</div></li><li><i>2</i><div>Dê nome, ícone, cor e, se quiser, uma tecla (1 a 9, F1 a F12, Shift + letra).</div></li><li><i>3</i><div>Adicione as ações na ordem. <b>Esperar</b> põe segundos entre elas.</div></li><li><i>4</i><div><b>Testar</b> roda na hora. Depois, <b>Salvar</b>.</div></li></ol>
+  <h3>Ações</h3><div class="chips"><span class="chip">Efeito sonoro</span><span class="chip">Ambientação</span><span class="chip">Música</span><span class="chip">Parar o som</span><span class="chip">Abrir cena</span><span class="chip">Clima</span><span class="chip">Hora do dia</span><span class="chip">Tela preta</span><span class="chip">Imagem na TV</span><span class="chip">Cartão de texto</span><span class="chip">Barras de vida</span><span class="chip">Combate</span><span class="chip">Dados</span><span class="chip">Encontro</span><span class="chip">Outro atalho</span><span class="chip">Esperar</span></div>
+  <h3>Rodar sozinho</h3>
+  <ul class="pts"><li>Ao abrir uma cena, quando o combate começa, a cada rodada nova, quando um monstro cai e quando o combate termina.</li><li>Os automáticos rodam no computador da mesa, com a mesa aberta.</li></ul></div><div>
+  <figure class="shot "><img src="img/p-atalhos.webp" width="518" height="950" alt="Aba Atalhos com os exemplos" loading="lazy"><figcaption>Aba Atalhos, com os exemplos</figcaption></figure></div></div>
+</div></section>
+<section class="s" id="celular"><div class="wrap">
+  <div class="head"><div class="num">20</div><div><h2>O celular como controle</h2><p>Com o app Android no mesmo Wi-Fi, você conduz a sessão de pé, longe do computador.</p></div></div>
+
+  <div class="qrbox"><img src="img/qr-exemplo.svg" alt="QR de exemplo"><div>
+  <ol class="steps"><li><i>1</i><div>No computador: <b>Ajustes da mesa</b> (engrenagem) → <b>Conectar o celular</b>.</div></li><li><i>2</i><div>Aponte a câmera do celular para o QR da tela (este aqui é só um exemplo) e abra o link.</div></li><li><i>3</i><div>Com o app instalado, ele abre na mesa. Sem o app, o celular baixa o instalador do próprio computador; o Android pede permissão para instalar.</div></li><li><i>4</i><div>Se a mesa tiver senha, digite. Na próxima vez ele entra direto.</div></li></ol></div></div><p>Sem câmera: abra o app e escolha o computador na lista, ou digite no navegador do celular o endereço que aparece na janela.</p>
+  <h3>As abas</h3>
+  <div class="phones"><div class="ph"><div class="phone"><img src="img/cel-agora.webp" width="585" height="1203" alt="Celular, aba Agora" loading="lazy"></div><p><b>Agora</b>A vez, a vida de cada um e o texto para ler em letra grande.</p></div><div class="ph"><div class="phone"><img src="img/cel-mapa.webp" width="585" height="1266" alt="Celular, aba Mapa" loading="lazy"></div><p><b>Mapa</b>Mova tokens, toque em casas e salas, use o 3D leve.</p></div><div class="ph"><div class="phone"><img src="img/cel-combate.webp" width="585" height="1266" alt="Celular, aba Combate" loading="lazy"></div><p><b>Combate</b>Iniciativa, vida e ataques de quem está na vez.</p></div><div class="ph"><div class="phone"><img src="img/cel-som.webp" width="585" height="1266" alt="Celular, aba Som" loading="lazy"></div><p><b>Som</b>O mesmo painel de som do computador.</p></div><div class="ph"><div class="phone"><img src="img/cel-mestre.webp" width="585" height="1203" alt="Celular, aba Mestre" loading="lazy"></div><p><b>Mestre</b>Planejamento, Palco, Salas, Monstros, Notas e segredos, e Agir.</p></div><div class="ph"><div class="phone"><img src="img/cel-mais.webp" width="585" height="1266" alt="Celular, aba Mais" loading="lazy"></div><p><b>Mais</b>As outras abas e Sair da mesa.</p></div><div class="ph"><div class="phone"><img src="img/cel-tv.webp" width="585" height="1266" alt="Celular, aba TV" loading="lazy"></div><p><b>TV</b>Câmera, tela preta e imagens: toque numa e ela aparece para os jogadores.</p></div></div><p>Em <b>Mais</b>: <b>Personagens</b> traz o grupo e os tokens da cena, <b>Dados</b> rola e mostra o histórico, <b>Cenas</b> troca o mapa, <b>Clima</b> cuida da chuva, da luz e da névoa, <b>Atalhos</b> traz os seus botões e <b>TV</b> controla a câmera, a tela preta e as imagens para os jogadores. Os nomes são os mesmos do computador.</p>
+  <h3>Truques</h3>
+  <div class="grid2 rev">
+  <figure class="shot ph"><img src="img/14-celular-noite.jpg" width="375" height="812" alt="Modo noite, tela vermelha" loading="lazy"><figcaption>Modo noite</figcaption></figure>
+  <ul class="pts"><li><b>No topo:</b> toque no nome da cena para trocar de cena, ou na TV para abrir os comandos dela. Uma bolinha laranja avisa que a TV está escura ou com algo por cima do mapa.</li><li><b>Desfazer</b> (seta, no topo) volta a última ação feita no celular: vida, mover, esconder, porta ou área revelada. Cada cena guarda a sua lista. Ao trocar de cena, o aviso que aparece tem o seu próprio <b>Desfazer</b>, que volta à cena de antes.</li><li><b>Voltar</b> do Android fecha a janela aberta, depois a seleção, e leva ao Mapa. Não tira você da mesa: para isso, <b>Mais → Sair da mesa</b>.</li><li><b>Mandar uma foto:</b> em <b>TV</b>, toque em <b>Enviar</b> e escolha a imagem do celular.</li><li>O <b>Mapa</b> abre perto do grupo. Deitar o celular enquadra de novo.</li><li><b>Modo noite</b> (lua, no topo): tela vermelha e escura, para ler na penumbra.</li><li><b>Botões de volume:</b> na aba Agora, escolha Planejamento ou Turnos. Volume + avança e volume − volta, com vibração, sem olhar a tela.</li><li><b>Mestre → Agir:</b> efeitos na TV, encontro surpresa e "E agora?".</li><li><b>Mestre → Palco:</b> avance o relógio de ameaça, revele pistas e chame o chefe de pé, ao lado da mesa.</li><li><b>Selecionar vários</b>, no Mapa, aplica dano em grupo.</li><li>O dado no canto do Mapa abre uma rolagem rápida, que pode ser secreta.</li><li>O 3D do celular é simplificado de propósito, para não pesar. A TV continua com o visual completo.</li><li><b>Sem conexão?</b> Uma faixa laranja avisa. Turno, som, dados e TV não mudam até ela sumir, e nenhum toque fica guardado para disparar depois.</li><li>Computador desligado ou com endereço novo? A partir da versão 0.2.7 aparece <b>Procurar o computador</b>. Antes disso, feche e abra o app.</li></ul></div>
+</div></section>
+<section class="s" id="backup"><div class="wrap">
+  <div class="head"><div class="num">21</div><div><h2>Backup e atualizações</h2><p>A mesa salva sozinha. Aqui ficam as cópias para o dia em que algo der errado.</p></div></div>
+
+  <div class="side" style="--s:320px"><div class="stack">
+  <div class="tb"><table><thead><tr><th>Cópia</th><th>Quando</th><th>Para quê</th></tr></thead><tbody><tr><td><b>Cópias automáticas</b></td><td>Ao abrir a mesa e a cada 15 minutos, se algo mudou. Ficam as 12 últimas</td><td>Desfazer um estrago desta noite</td></tr><tr><td><b>Backup diário</b></td><td>Uma vez por dia, com imagens e sons. Ficam os 14 últimos</td><td>Voltar a outro dia</td></tr><tr><td><b>Exportar campanha</b></td><td>Quando você quiser</td><td>Levar a mesa para outro computador</td></tr></tbody></table></div>
+  <ul class="pts"><li><b>Voltar</b> a uma cópia abre uma campanha nova, como estava. A atual continua na tela inicial, sem mudanças.</li><li><b>Guardar no Google Drive</b> põe o backup diário na pasta do Drive. É preciso ter o Google Drive para computador instalado. <b>Outra pasta</b> serve para OneDrive, Dropbox ou um HD externo.</li><li><b>Fazer backup agora</b> e <b>Guardar cópia agora</b> não esperam o horário.</li><li>A limpeza só tira os backups que a Távola fez, com a data no nome. Outros arquivos que você guardar na pasta ficam.</li><li><b>Computador novo:</b> instale a Távola e, na tela inicial, use Restaurar uma mesa de um backup.</li></ul></div><div>
+  <figure class="shot "><img src="img/p-mesa.webp" width="518" height="950" alt="Ajustes da mesa" loading="lazy"><figcaption>Ajustes da mesa</figcaption></figure></div></div>
+  <div class="tip warn">Backup só no mesmo disco não protege contra disco queimado. Use o Drive ou exporte de vez em quando para um pen drive.</div>
+  <h3>Atualizações</h3>
+  <ul class="pts"><li><b>Novidades:</b> depois de uma atualização grande, a tela inicial abre um card com o que mudou, uma página por função. <b>Experimentar</b> leva à mesa de exemplo, com a função iluminada e uma tarefa curta. <b>Ver depois</b> guarda para a próxima vez que abrir o programa. Se você pulou versões, a apresentação mostra uma página para cada uma e termina no resumo <b>Tudo o que mudou</b>. Para rever: menu <b>Mais → Novidades</b> (no celular, só leitura).</li><li>Com internet, o programa baixa a versão nova e avisa: <b>Atualizar agora</b>, <b>Ao fechar</b> ou <b>Depois</b>. Nada é instalado sem você escolher.</li><li>Antes de instalar, ele guarda uma cópia das campanhas. O Windows pede autorização só na primeira instalação e ao vir de uma versão anterior à 0.2.15: clique em <b>Sim</b>. Se clicar em Não, a atualização não é feita e nada muda.</li><li>Se a versão nova não abrir direito, o programa oferece voltar para a anterior.</li><li>O app do celular também se atualiza: toque em <b>Atualizar</b>, e ele baixa, confere e abre a instalação do Android.</li><li>O que mudou fica em ⋯ → <b>Atualizações</b> → Histórico.</li></ul>
+</div></section>
+<section class="s" id="atalhos"><div class="wrap">
+  <div class="head"><div class="num">22</div><div><h2>Atalhos de teclado</h2><p>Os da tabela podem ser trocados em Atalhos → Teclado. A tecla ? mostra os que estão valendo.</p></div></div>
+
+  <div class="keys"><div>
+  <h3>Ferramentas</h3><p><kbd>V</kbd> Selecionar e mover</p><p><kbd>H</kbd> Mãozinha</p><p><kbd>R</kbd> Régua</p><p><kbd>G</kbd> Sala</p><p><kbd>B</kbd> Pincel de terreno</p><p><kbd>F</kbd> Balde</p><p><kbd>E</kbd> Borracha</p><p><kbd>W</kbd> Paredes</p><p><kbd>D</kbd> Porta</p><p><kbd>Z</kbd> Áreas prontas</p></div><div>
+  <h3>Jogo</h3><p><kbd>N</kbd> Próximo turno</p><p><kbd>Shift+N</kbd> Turno anterior</p><p><kbd>Shift+G</kbd> Ir ao token da vez</p><p><kbd>Shift+E</kbd> Encontro surpresa</p><p><kbd>PageDown</kbd> Próximo momento</p><p><kbd>PageUp</kbd> Momento anterior</p><p><kbd>M</kbd> Pausar o som</p><p><kbd>Shift+M</kbd> Parar o som</p></div><div>
+  <h3>TV</h3><p><kbd>Shift+V</kbd> Mostrar o que vejo</p><p><kbd>Shift+Home</kbd> Enquadrar a cena na TV</p><p><kbd>Shift+T</kbd> TV no token</p><p><kbd>Shift+B</kbd> Tela preta</p><p><kbd>Shift+I</kbd> Tirar a imagem</p><p><kbd>Shift+H</kbd> Barras de vida</p><p><kbd>Shift+P</kbd> Ver como jogador</p></div><div>
+  <h3>Tela e painéis</h3><p><kbd>Ctrl+K</kbd> Buscar em tudo</p><p><kbd>Home</kbd> Enquadrar a cena</p><p><kbd>Shift+F</kbd> Centralizar no token</p><p><kbd>= e -</kbd> Zoom</p><p><kbd>Setas</kbd> Mover a tela</p><p><kbd>P</kbd> Esconder o painel</p><p><kbd>J</kbd> Diário do mundo</p><p><kbd>C</kbd> Aba Dados</p><p><kbd>?</kbd> Ajuda</p></div><div>
+  <h3>Fixas</h3><p><kbd>Ctrl+Z</kbd> Desfazer</p><p><kbd>Ctrl+Y</kbd> Refazer</p><p><kbd>Ctrl+D</kbd> Duplicar o objeto</p><p><kbd>Del</kbd> Apagar a seleção</p><p><kbd>[ ]</kbd> Girar</p><p><kbd>Esc</kbd> Cancelar</p></div><div>
+  <h3>Mouse</h3><p><kbd>Alt+clique</kbd> Sinalizar</p><p><kbd>Shift+clique</kbd> Somar à seleção</p><p><kbd>Shift+arrastar</kbd> Selecionar vários</p><p><kbd>Duplo clique</kbd> Porta ou entrar</p><p><kbd>Roda</kbd> Zoom</p></div></div>
+</div></section>
+<section class="s" id="problemas"><div class="wrap"><p><b>Desinstalar:</b> o Windows pergunta se você quer manter seus dados. Sim conserva campanhas, mapas e configurações. Se escolher Não, ele pede uma segunda confirmação antes de apagar os dados. As atualizações mantêm os dados.</p>
+  <div class="head"><div class="num">23</div><div><h2>Se algo der errado</h2><p>O que costuma acontecer e como resolver.</p></div></div>
+  <p><strong>Feedback</strong> — Na tela inicial, clique em <b>Feedback</b>. Durante a sessão, abra <b>Mais → Feedback</b> na mesa ou no controle remoto. Leia a mensagem, escolha se inclui o log e clique em <b>Preparar feedback com TXT</b>. Depois de enviar o arquivo, clique em <b>TXT enviado · Abrir Google Forms</b> para acessar o <b>Diário da mesa</b>. Para continuar a sessão sem abrir o navegador, feche a janela pelo <b>×</b> ou pressione <b>Esc</b>. O link inclui a versão, o dispositivo, a tela de origem e a referência do TXT. O log contém contagens, desempenho, falhas técnicas, conexão e resultados das ações. No Távola Dev 1.2.3, abra o relato para ver a pré-análise e clique em Baixar TXT para exportá-lo. Você pode desmarcar o log ou revisar o conteúdo antes de enviar. Resuma a experiência, escolha problema, sugestão ou avaliação e toque em <b>Avançar</b>. É preciso internet. O app não anexa dados da campanha.</p>
+  <p>Se houve um <b>problema</b>, indique o impacto na sessão e os passos para repetir a falha. Para uma <b>sugestão</b>, explique quando usaria a melhoria. Na <b>avaliação</b>, escolha de uma a cinco estrelas para indicar se foi fácil mestrar. Revise e toque em <b>Enviar</b>.</p>
+
+  <details class="faq"><summary>O celular não acha o computador.</summary><p>Confira se os dois estão no mesmo Wi-Fi (rede de visitantes não serve) e se a mesa está aberta no computador. Se o Windows perguntou sobre o firewall e você negou, permita a Távola em redes privadas. O instalador já faz isso.</p></details>
+  <details class="faq"><summary>O celular não aceita a senha.</summary><p>Veja a senha certa no computador: Ajustes da mesa → Senha do Mestre → olho. Para não pedir mais, use <b>Tirar a senha</b>.</p></details>
+  <details class="faq"><summary>A TV ficou preta.</summary><p>Aperte Shift+B: a tela preta pode estar ligada. Se não for isso, a cena pode estar toda coberta pela névoa ou escura sem nenhuma luz. Use Ver como jogador para conferir.</p></details>
+  <details class="faq"><summary>Os jogadores não veem um token.</summary><p>Ele pode estar oculto, debaixo da névoa ou fora da luz. No botão direito aparece Mostrar quando está oculto.</p></details>
+  <details class="faq"><summary>O token não anda livre pelo mapa.</summary><p>O ímã, na barra de ferramentas, está ligado. Clique nele para soltar em qualquer ponto.</p></details>
+  <details class="faq"><summary>A grade não bate com a imagem.</summary><p>Cenas → Esta cena → Grade → Calibrar à mão. Cubra o máximo de quadrados que conseguir.</p></details>
+  <details class="faq"><summary>Não sai som.</summary><p>Se aparecer "Toque para ativar o som da mesa", clique. Veja também o volume deste computador, o Mixer e a saída de áudio do Windows: com a TV ligada, o som pode ter ido para ela.</p></details>
+  <details class="faq"><summary>Apaguei algo sem querer.</summary><p>Ctrl+Z. Cada cena guarda o seu desfazer: volte a ela e aperte. Um token volta com a história e o lugar na iniciativa. Se já passou, Ajustes da mesa → Cópias automáticas → Voltar.</p></details>
+  <details class="faq"><summary>O 3D está lento.</summary><p>Escolha Baixo ou Médio no seletor de qualidade 3D. Em cidades grandes, deixe só a TV em 3D se precisar reduzir o consumo.</p></details>
+  <details class="faq"><summary>Uma aba sumiu.</summary><p>Ela foi escondida: ⋯ → Editar abas → olho, ou Restaurar padrão.</p></details>
+  <details class="faq"><summary>Uma tecla não responde.</summary><p>Clique no mapa antes: dentro de um campo de texto ou com uma janela aberta as teclas não valem. Confira se ela não foi trocada em Atalhos → Teclado.</p></details>
+  <h3>Créditos</h3><p>Regras, criaturas, magias e itens de 2014: SRD 5.1 (CC-BY-4.0, Wizards of the Coast). De 2024: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Tradução para o português feita pela Távola. Miniaturas opcionais: <a href="https://www.forgotten-adventures.net" target="_blank" rel="noopener">Forgotten Adventures</a>.</p>
+</div></section>
+</main>
+</div>
+<footer><div class="wrap">Távola · guia do Mestre. Clique em qualquer imagem para ampliar. Escrito para a versão 0.2.11.</div></footer>
+<div id="lb" role="dialog" aria-label="Imagem ampliada"><img alt=""></div>
+<script>
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.shot,.phone').forEach(f=>f.addEventListener('click',()=>{const i=f.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const box=document.querySelector('aside.idx'),links=[...box.querySelectorAll('a')],secs=[...document.querySelectorAll('section.s')];let last;
+function mark(){let cur=null;for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;if(cur===last)return;last=cur;links.forEach(a=>{const on=a.hash==='#'+cur;a.classList.toggle('on',on);if(on)box.scrollTop=a.offsetTop-box.clientHeight/2})}
+addEventListener('scroll',mark,{passive:true});mark();
+const m=document.querySelector('details.idxm');m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});
+</script>
+</body>
+</html>
