@@ -927,6 +927,30 @@ h1 {
 .sky, .layouts .capture { border-radius: var(--radius); box-shadow: 0 12px 24px -12px #0008; }
 .sky img, .layouts .capture img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .sky { display: block; width: 100%; position: relative; overflow: hidden; border: 1px solid var(--color-ink-500); }
+.papers {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  padding: clamp(14px, 1.6vw, 22px);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: calc(var(--radius) + 8px);
+  background: color-mix(in srgb, var(--color-ink-900) 72%, transparent);
+}
+.papers .capture { border-radius: var(--radius); }
+.papers .capture img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+#ferramentas .papers .tool-copy { margin-top: 0; }
+.tool-copy .fresh {
+  width: max-content;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--color-ink-950);
+  font-size: .82rem;
+  font-weight: 700;
+}
 .preview { position: relative; }
 video {
   position: absolute;
@@ -1343,7 +1367,7 @@ footer p { flex: 1 1 320px; max-width: 62ch; font-size: .88rem; color: var(--mut
   .style-options button { justify-content: start; gap: 12px; padding-inline: 6px; }
   .commands { gap: 8px; }
   .commands button { font-size: .9rem; padding-inline: 14px; }
-  #ferramentas, .chapters { grid-template-columns: 1fr; }
+  #ferramentas, .chapters, .papers { grid-template-columns: minmax(0, 1fr); }
   #ferramentas { gap: 44px; }
   .chapters { gap: 0; }
   .chapters { gap: 0; }

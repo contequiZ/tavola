@@ -1010,6 +1010,15 @@ document.querySelectorAll('[data-layout]').forEach(button => {
   });
 });
 
+const paper = find('.papers .capture');
+document.querySelectorAll('[data-paper]').forEach(button => {
+  button.addEventListener('click', () => {
+    selectButton(button);
+    paper.dataset.preview = button.textContent;
+    swapImage(paper.querySelector('img'), 'assets/' + button.dataset.paper + '.webp', button.dataset.alt);
+  });
+});
+
 // Título, recorte da galeria, captura inteira, texto alternativo e frase.
 const table = find('.round-table');
 const seats = table.querySelectorAll('.seats button');
